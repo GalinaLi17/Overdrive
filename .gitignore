@@ -1,0 +1,21 @@
+# Gradle / сборка
+.gradle/
+build/
+.kotlin/
+local.properties
+captures/
+*.apk
+*.aab
+
+# Android Studio
+.idea/
+*.iml
+.DS_Store
+.externalNativeBuild
+.cxx
+
+# СЕКРЕТЫ — никогда не коммитим
+app/google-services.json
+*.jks
+*.keystore
+secrets/

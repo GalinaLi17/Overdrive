@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Overdrive</string>
+    <string name="welcome_subtitle">Формула-1: сезон и история.\nКаркас проекта готов — экраны появятся на следующих этапах.</string>
+    <string name="welcome_test_crash">Тестовый краш (Crashlytics)</string>
+</resources>
