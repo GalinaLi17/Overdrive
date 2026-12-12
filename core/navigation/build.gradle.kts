@@ -1,7 +1,9 @@
 plugins {
     alias(libs.plugins.overdrive.android.library)
+    alias(libs.plugins.overdrive.hilt)
+    alias(libs.plugins.overdrive.android.compose)
 }
 
 dependencies {
-    // Navigation 3 добавим на этапе 2
+    api(libs.navigation3.runtime)
 }

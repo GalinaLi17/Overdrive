@@ -37,6 +37,7 @@ include(":core:data")
 include(":core:designsystem")
 include(":core:navigation")
 include(":core:analytics")
+include(":core:mvi")
 
 include(":feature:auth:api")
 include(":feature:auth:impl")

@@ -25,6 +25,7 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                 "implementation"(libs.library("compose-ui-tooling-preview"))
                 "implementation"(libs.library("compose-foundation"))
                 "implementation"(libs.library("compose-material3"))
+                "implementation"(libs.library("compose-material-icons-core"))
                 "debugImplementation"(libs.library("compose-ui-tooling"))
             }
         }

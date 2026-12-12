@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_theme_section">Тема</string>
+    <string name="profile_theme_system">Системная</string>
+    <string name="profile_theme_light">Светлая</string>
+    <string name="profile_theme_dark">Тёмная</string>
+    <string name="profile_sources_section">Об источниках данных</string>
+    <string name="profile_source_jolpica">Jolpica F1 API — календарь, результаты и история с 1950 года</string>
+    <string name="profile_source_wikipedia">Wikipedia — биографии и фотографии</string>
+    <string name="profile_source_openf1">OpenF1 — фото текущих пилотов и цвета команд</string>
+    <string name="profile_test_crash">Тестовый краш (Crashlytics)</string>
+</resources>

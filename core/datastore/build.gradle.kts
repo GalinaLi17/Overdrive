@@ -5,5 +5,6 @@ plugins {
 
 dependencies {
     implementation(projects.core.common)
-    // DataStore добавим на этапе 2
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.kotlinx.coroutines.core)
 }

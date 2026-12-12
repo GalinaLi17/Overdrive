@@ -32,8 +32,9 @@ core:database            Room
 core:datastore           DataStore (сессия, тема)
 core:data                репозитории (сеть + кэш), маппинг DTO -> domain
 core:designsystem        тема, цвета, типографика, общие компоненты
-core:navigation          общие навигационные контракты
+core:navigation          Navigator (back stack) и EntryProviderInstaller для Navigation 3
 core:analytics           AnalyticsTracker (обёртка над Firebase Analytics)
+core:mvi                 база MVI: MviViewModel, UiState/UiIntent/UiEffect, CollectEffects
 feature:<name>:api       публичные навигационные ключи фичи
 feature:<name>:impl      экраны, ViewModel (MVI), DI фичи
 ```
@@ -53,8 +54,15 @@ feature:<name>:impl      экраны, ViewModel (MVI), DI фичи
 - `XxxState` — data class, полностью описывает экран.
 - `XxxIntent` — sealed interface, действия пользователя.
 - `XxxEffect` — sealed interface, одноразовые события (навигация, snackbar).
-- ViewModel: `state: StateFlow<State>`, `effects: Flow<Effect>`, `fun onIntent(intent: Intent)`.
+- ViewModel наследует `MviViewModel<State, Intent, Effect>` из core:mvi: `state`, `effects`, `onIntent()`,
+  внутри меняем состояние только через `setState { copy(...) }`, события — через `sendEffect()`.
 - Экран = stateless Composable `XxxContent(state, onIntent)` + обёртка `XxxScreen`, которая берёт ViewModel.
+
+## Навигация (Navigation 3)
+- Ключ экрана (`@Serializable data object/class XxxKey : NavKey`) лежит в `feature:x:api`.
+- `feature:x:impl` регистрирует экран через Hilt: `@IntoSet @Provides fun ...: EntryProviderInstaller = { entry<XxxKey> { XxxScreen() } }`
+  в модуле с `@InstallIn(ActivityRetainedComponent::class)`.
+- Переходы — через `Navigator` (core:navigation): `navigate(key)`, `goBack()`, `resetTo(key)`.
 
 ## Команды
 - `./gradlew detekt` — статический анализ

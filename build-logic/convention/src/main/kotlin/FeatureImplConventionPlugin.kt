@@ -21,11 +21,13 @@ class FeatureImplConventionPlugin : Plugin<Project> {
                 "implementation"(project(":core:designsystem"))
                 "implementation"(project(":core:navigation"))
                 "implementation"(project(":core:analytics"))
+                "implementation"(project(":core:mvi"))
 
                 "implementation"(libs.library("androidx-lifecycle-runtime-compose"))
                 "implementation"(libs.library("androidx-lifecycle-viewmodel-compose"))
                 "implementation"(libs.library("androidx-hilt-lifecycle-viewmodel-compose"))
                 "implementation"(libs.library("kotlinx-coroutines-android"))
+                "implementation"(libs.library("navigation3-runtime"))
             }
         }
     }
