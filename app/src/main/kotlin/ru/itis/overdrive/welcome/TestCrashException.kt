@@ -1,0 +1,4 @@
+package ru.itis.overdrive.welcome
+
+/** Специальное исключение для проверки Crashlytics (кнопка только в debug-сборке). */
+class TestCrashException : RuntimeException("Тестовый краш Overdrive для проверки Crashlytics")

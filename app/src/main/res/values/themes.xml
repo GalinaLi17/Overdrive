@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тема окна до запуска Compose. Цвета экранов задаёт Compose-тема. -->
+    <style name="Theme.Overdrive" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

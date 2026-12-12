@@ -1,0 +1,4 @@
+# gradlew запускается на Linux в CI — у него должны быть LF-переносы строк.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf

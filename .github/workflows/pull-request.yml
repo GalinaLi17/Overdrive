@@ -1,0 +1,79 @@
+# CI/CD: запускается на каждый pull request в main.
+# Порядок: detekt -> юнит-тесты -> сборка APK -> Firebase App Distribution.
+name: Pull request checks
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-test-build-distribute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Create google-services.json from secret
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
+      - name: 1. Static analysis (detekt)
+        run: ./gradlew detekt
+
+      - name: 2. Unit tests
+        run: ./gradlew unitTest
+
+      - name: Publish unit test results
+        if: always()
+        uses: mikepenz/action-junit-report@v5
+        with:
+          check_name: Unit tests
+          report_paths: '**/build/test-results/**/*.xml'
+          include_passed: true
+          detailed_summary: true
+
+      - name: Upload test and detekt reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            **/build/reports/tests/
+            build/reports/detekt/
+
+      - name: 3. Build debug APK
+        run: ./gradlew :app:assembleDebug
+
+      - name: 4. Upload to Firebase App Distribution
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          appId: ${{ secrets.FIREBASE_APP_ID }}
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          groups: testers
+          file: app/build/outputs/apk/debug/app-debug.apk
+          releaseNotes: "PR #${{ github.event.pull_request.number }}: ${{ github.event.pull_request.title }}"
