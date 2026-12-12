@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">История</string>
+    <string name="history_placeholder">Легенда дня, архив сезонов с 1950 года и поиск появятся на этапе 7.</string>
+</resources>
