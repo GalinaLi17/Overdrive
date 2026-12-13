@@ -4,5 +4,5 @@ plugins {
 }
 
 dependencies {
-    // Coil 3 для картинок добавим на этапе 3 вместе с сетью
+    implementation(libs.coil.compose)
 }

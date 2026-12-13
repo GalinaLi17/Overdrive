@@ -17,7 +17,11 @@ Overdrive — Android-приложение о Формуле-1 (семестро
 
 ## Источники данных
 - Jolpica (Ergast) — https://api.jolpi.ca/ergast/f1/ — календарь, результаты, таблицы, история.
-  Лимиты: ~4 запроса/сек и ~200–500 в час → всё кэшируем в Room, на 429 — повтор с паузой.
+  Лимиты: ~4 запроса/сек и ~200–500 в час → всё кэшируем в Room, на 429 — повтор с паузой
+  (RateLimitInterceptor в core:network).
+  ВАЖНО: standings-эндпоинты работают ТОЛЬКО с сезоном (`2025/driverStandings/1.json`).
+  `driverStandings/1.json` без сезона возвращает ошибку → чемпионы грузятся по одному сезону
+  (ChampionsSource) и кэшируются навсегда; фоновая предзагрузка — WarmUpHistoryCacheUseCase.
 - Wikipedia REST — https://en.wikipedia.org/api/rest_v1/page/summary/{title} — биография и фото.
   Обязательно заголовок User-Agent (и для Retrofit, и для Coil).
 - OpenF1 — https://api.openf1.org/v1/drivers?session_key=latest — фото текущих пилотов и цвет команды.
@@ -63,6 +67,12 @@ feature:<name>:impl      экраны, ViewModel (MVI), DI фичи
 - `feature:x:impl` регистрирует экран через Hilt: `@IntoSet @Provides fun ...: EntryProviderInstaller = { entry<XxxKey> { XxxScreen() } }`
   в модуле с `@InstallIn(ActivityRetainedComponent::class)`.
 - Переходы — через `Navigator` (core:navigation): `navigate(key)`, `goBack()`, `resetTo(key)`.
+
+## Данные и кэш
+- Ответы API хранятся в Room-таблице `cache` (ключ → JSON DTO + время) — `NetworkCache` в core:data.
+  Стратегия: свежий кэш → сеть → при ошибке сети старый кэш (офлайн) → иначе ошибка.
+- Ошибки между слоями — `AppResult<T>` / `AppError` (core:common), без исключений.
+- Пароли — PBKDF2 с солью (`PasswordHasher`), сессия — id пользователя в DataStore.
 
 ## Команды
 - `./gradlew detekt` — статический анализ
