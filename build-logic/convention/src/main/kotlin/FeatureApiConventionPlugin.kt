@@ -5,11 +5,7 @@ import ru.itis.overdrive.buildlogic.libs
 import ru.itis.overdrive.buildlogic.library
 import ru.itis.overdrive.buildlogic.pluginId
 
-/**
- * Для модулей feature:*:api — публичный "контракт" фичи:
- * навигационные ключи, через которые другие фичи открывают её экраны.
- * Никакого UI и логики здесь нет.
- */
+// api фичи — только ключи навигации, никакого ui
 class FeatureApiConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {

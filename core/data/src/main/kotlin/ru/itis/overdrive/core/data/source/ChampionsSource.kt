@@ -17,11 +17,8 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 
-/**
- * Чемпионы всех лет. В Jolpica таблицы доступны только по одному сезону,
- * поэтому грузим каждый год отдельным запросом и навсегда кладём в кэш:
- * итоги прошлых сезонов не меняются. Первый раз — около 150 запросов, потом — мгновенно.
- */
+// чемпионы всех лет. без сезона jolpica таблицы не отдаёт, поэтому по запросу на год.
+// прошлые сезоны не меняются — кэширую навсегда. первый раз это ~150 запросов
 @Singleton
 internal class ChampionsSource @Inject constructor(
     private val api: JolpicaApi,
@@ -58,7 +55,6 @@ internal class ChampionsSource @Inject constructor(
         cache.load("seasons", SEASONS_TTL, JolpicaResponse.serializer()) { api.seasons() }
             .map { it.seasonYears.sorted() }
 
-    /** Грузит годы по очереди. При первой ошибке останавливается: уже загруженное останется в кэше. */
     private suspend fun <T : Any> loadEach(
         years: List<Int>,
         load: suspend (Int) -> AppResult<T?>,
@@ -73,11 +69,10 @@ internal class ChampionsSource @Inject constructor(
         return AppResult.Success(items)
     }
 
-    /** Последний сезон может ещё идти — его перепроверяем; прошлые не меняются. */
     private fun ttlFor(year: Int, latest: Int): Duration = if (year >= latest) LATEST_SEASON_TTL else PAST_SEASON_TTL
 
     private companion object {
-        /** Кубок конструкторов разыгрывается с 1958 года. */
+        // кубок конструкторов разыгрывают с 1958
         const val FIRST_CONSTRUCTORS_CUP = 1958
         val SEASONS_TTL = 7.days
         val LATEST_SEASON_TTL = 6.hours

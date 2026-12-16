@@ -19,7 +19,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneOffset
 
-/** Позиция для строк без места (дисквалификация и т.п.) — чтобы они уходили в конец. */
+// у сошедших/дисквалифицированных места нет — кидаю их в конец
 private const val UNKNOWN_POSITION = 999
 
 internal fun DriverDto.toDomain() = Driver(
@@ -51,7 +51,7 @@ internal fun RaceDto.toDomain(winner: Driver? = null) = Race(
     winner = winner,
 )
 
-/** Jolpica: date = "2026-03-08", time = "04:00:00Z" (времени может не быть у старых гонок). */
+// у старых гонок времени нет, тогда беру полночь
 private fun parseStart(date: String, time: String?): Instant {
     val localTime = time?.removeSuffix("Z")?.let { runCatching { LocalTime.parse(it) }.getOrNull() }
         ?: LocalTime.MIDNIGHT
@@ -87,8 +87,6 @@ internal fun ResultDto.toDomain() = RaceResult(
 
 private fun String?.toPosition(positionText: String?): Int =
     this?.toIntOrNull() ?: positionText?.toIntOrNull() ?: UNKNOWN_POSITION
-
-// --- Удобные «доставалки» из обёртки MRData ---
 
 internal val JolpicaResponse.races: List<RaceDto>
     get() = mrData.raceTable?.races.orEmpty()

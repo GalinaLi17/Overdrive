@@ -6,7 +6,6 @@ import ru.itis.overdrive.core.domain.model.RaceResults
 import ru.itis.overdrive.core.domain.repository.SeasonRepository
 import javax.inject.Inject
 
-/** Результаты конкретной гонки, отсортированные по финишной позиции. */
 class GetRaceResultsUseCase @Inject constructor(
     private val seasonRepository: SeasonRepository,
 ) {

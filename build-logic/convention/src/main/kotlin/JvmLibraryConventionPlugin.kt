@@ -11,7 +11,7 @@ import ru.itis.overdrive.buildlogic.libs
 import ru.itis.overdrive.buildlogic.pluginId
 import ru.itis.overdrive.buildlogic.registerUnitTestTask
 
-/** Для "чистых" Kotlin-модулей без Android (core:common, core:domain). */
+// для модулей без android (common, domain) — так их тесты гоняются быстрее
 class JvmLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {

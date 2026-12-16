@@ -14,7 +14,6 @@ import ru.itis.overdrive.feature.history.api.HistoryKey
 import ru.itis.overdrive.feature.profile.api.ProfileKey
 import ru.itis.overdrive.feature.season.api.SeasonKey
 
-/** Вкладки нижней панели (на широких экранах — боковой). */
 enum class TopLevelDestination(
     val key: NavKey,
     val icon: ImageVector,

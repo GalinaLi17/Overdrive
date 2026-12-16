@@ -11,7 +11,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** Вертикальная цветная полоса команды слева от строки таблицы. */
 @Composable
 fun TeamColorStripe(
     color: Color,

@@ -6,7 +6,8 @@ plugins {
 
 dependencies {
     implementation(projects.core.common)
-    api(libs.okhttp) // OkHttpClient нужен app для загрузки картинок через Coil
+    // okhttp нужен ещё и в app — для coil
+    api(libs.okhttp)
     api(libs.retrofit)
     implementation(libs.retrofit.kotlinx.serialization)
     api(libs.kotlinx.serialization.json)

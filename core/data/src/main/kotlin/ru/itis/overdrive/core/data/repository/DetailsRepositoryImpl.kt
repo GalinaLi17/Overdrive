@@ -26,7 +26,6 @@ import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.days
 
-/** Статистика пилота, собранная из нескольких запросов Jolpica (сохраняется в кэш целиком). */
 @Serializable
 internal data class DriverStatsBundle(
     val driver: DriverDto?,
@@ -65,7 +64,7 @@ internal class DetailsRepositoryImpl @Inject constructor(
             val driver = dto.toDomain()
             val titles = champions.driverChampions().getOrNull().orEmpty().count { it.driver.id == driverId }
             val wiki = driver.wikiUrl?.let { wikipedia.summary(it).getOrNull() }
-            // Фото из OpenF1 берём только для тех, кто выступает в этом сезоне.
+            // фото из openf1 только у тех, кто гоняется сейчас
             val isActive = (bundle.seasons.maxOrNull() ?: 0) >= LocalDate.now(clock).year
             val gridPhoto = if (isActive) currentGrid.load().getOrNull()?.photoUrl(driver) else null
 

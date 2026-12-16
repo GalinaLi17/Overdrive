@@ -6,11 +6,7 @@ import ru.itis.overdrive.core.domain.model.SeasonLeaders
 import ru.itis.overdrive.core.domain.repository.SeasonRepository
 import javax.inject.Inject
 
-/**
- * Лидеры текущего сезона: лидер личного зачёта (и отрыв от второго места)
- * и лидер Кубка конструкторов. Без личного зачёта блок не показать — это ошибка;
- * без Кубка конструкторов — показываем то, что есть.
- */
+// без личного зачёта блок лидеров не показать, а кубок конструкторов — если получится
 class GetSeasonLeadersUseCase @Inject constructor(
     private val seasonRepository: SeasonRepository,
 ) {

@@ -10,12 +10,8 @@ import dagger.hilt.android.HiltAndroidApp
 import okhttp3.OkHttpClient
 import javax.inject.Inject
 
-/**
- * Точка входа приложения. @HiltAndroidApp запускает DI-граф (Hilt).
- *
- * Здесь же настраивается Coil 3: картинки грузятся через тот же OkHttpClient,
- * что и API, — с заголовком User-Agent (без него Википедия не отдаёт фото).
- */
+// coil грузит картинки через тот же okhttp, что и api: там user-agent,
+// без него википедия не отдаёт фото
 @HiltAndroidApp
 class OverdriveApplication : Application(), SingletonImageLoader.Factory {
 

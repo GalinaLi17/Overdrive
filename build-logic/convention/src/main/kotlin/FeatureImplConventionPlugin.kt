@@ -4,10 +4,8 @@ import org.gradle.kotlin.dsl.dependencies
 import ru.itis.overdrive.buildlogic.libs
 import ru.itis.overdrive.buildlogic.library
 
-/**
- * Для модулей feature:*:impl — экраны, ViewModel (MVI) и DI фичи.
- * Правило: impl может зависеть от api других фич, но НИКОГДА от их impl.
- */
+// impl фичи: экраны, viewmodel, di.
+// можно зависеть от чужих api, но не от чужих impl!
 class FeatureImplConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {

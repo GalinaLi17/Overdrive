@@ -4,7 +4,7 @@ plugins {
 
 android {
     buildFeatures {
-        // Нужен BuildConfig.DEBUG, чтобы показывать кнопку тестового краша только в debug-сборке
+        // BuildConfig.DEBUG нужен для кнопки тестового краша
         buildConfig = true
     }
 }

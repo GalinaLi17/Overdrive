@@ -6,7 +6,6 @@ import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
-/** Общие настройки для всех Android-модулей (и приложения, и библиотек). */
 internal fun Project.configureAndroidCommon(commonExtension: CommonExtension) {
     commonExtension.apply {
         compileSdk {
@@ -22,10 +21,8 @@ internal fun Project.configureAndroidCommon(commonExtension: CommonExtension) {
     configureUniqueKotlinModuleName()
 }
 
-/**
- * У нас много модулей с одинаковыми именами (api, impl). Чтобы их служебные
- * Kotlin-файлы не конфликтовали при сборке APK, даём каждому уникальное имя.
- */
+// модулей с одинаковыми именами (api, impl) много — без уникального имени
+// при сборке apk конфликтуют служебные .kotlin_module файлы
 internal fun Project.configureUniqueKotlinModuleName() {
     val uniqueName = overdriveNamespace
     tasks.withType<KotlinCompile>().configureEach {
@@ -33,7 +30,6 @@ internal fun Project.configureUniqueKotlinModuleName() {
     }
 }
 
-/** Зависимости для юнит-тестов, одинаковые во всех модулях. */
 internal fun Project.addUnitTestDependencies() {
     dependencies {
         "testImplementation"(libs.library("junit"))
@@ -42,10 +38,7 @@ internal fun Project.addUnitTestDependencies() {
     }
 }
 
-/**
- * Задача unitTest есть в каждом модуле, поэтому CI запускает все тесты
- * одной командой: ./gradlew unitTest
- */
+// unitTest есть в каждом модуле, поэтому CI запускает все тесты одной командой
 internal fun Project.registerUnitTestTask(testTaskName: String) {
     tasks.register("unitTest") {
         group = "verification"

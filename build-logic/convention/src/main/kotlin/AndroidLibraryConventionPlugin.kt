@@ -9,7 +9,6 @@ import ru.itis.overdrive.buildlogic.overdriveNamespace
 import ru.itis.overdrive.buildlogic.pluginId
 import ru.itis.overdrive.buildlogic.registerUnitTestTask
 
-/** Для всех Android-библиотек: core-модулей и фич. */
 class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
@@ -19,7 +18,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 configureAndroidCommon(this)
                 namespace = overdriveNamespace
                 defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-                // Чтобы вызовы android.* в юнит-тестах не падали, а возвращали значения по умолчанию
+                // чтобы вызовы android.* в юнит-тестах не падали
                 testOptions.unitTests.isReturnDefaultValues = true
             }
 

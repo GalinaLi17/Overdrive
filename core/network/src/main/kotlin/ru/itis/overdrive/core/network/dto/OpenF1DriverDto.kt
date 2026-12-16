@@ -3,7 +3,6 @@ package ru.itis.overdrive.core.network.dto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** Пилот из OpenF1: https://api.openf1.org/v1/drivers?session_key=latest */
 @Serializable
 data class OpenF1DriverDto(
     @SerialName("driver_number") val driverNumber: Int? = null,

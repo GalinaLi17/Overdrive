@@ -1,5 +1,4 @@
-# CI/CD: запускается на каждый pull request в main.
-# Порядок: detekt -> юнит-тесты -> сборка APK -> Firebase App Distribution.
+# на каждый pull request в main: detekt -> юнит-тесты -> сборка apk -> firebase app distribution
 name: Pull request checks
 
 on:

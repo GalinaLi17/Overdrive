@@ -8,10 +8,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Слушает одноразовые события ViewModel, пока экран виден пользователю.
- * Использование: CollectEffects(viewModel.effects) { effect -> ... }
- */
+// слушаю одноразовые события, только пока экран виден
 @Composable
 fun <E : UiEffect> CollectEffects(
     effects: Flow<E>,

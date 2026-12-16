@@ -5,7 +5,7 @@ import androidx.compose.ui.text.font.FontWeight
 
 private val Base = Typography()
 
-/** Типографика: стандартная Material 3, но заголовки жирнее — «гоночный» характер. */
+// стандартная material 3, только заголовки пожирнее
 internal val OverdriveTypography = Typography(
     displayLarge = Base.displayLarge.copy(fontWeight = FontWeight.Black),
     displayMedium = Base.displayMedium.copy(fontWeight = FontWeight.Black),

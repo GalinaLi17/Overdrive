@@ -18,8 +18,7 @@ kotlin {
 }
 
 dependencies {
-    // compileOnly: классы нужны только чтобы скомпилировать плагины.
-    // Сами AGP и Kotlin подключаются в корневом build.gradle.kts (apply false).
+    // compileOnly, потому что сами плагины подключаются в корневом build.gradle.kts
     compileOnly(libs.android.gradle.plugin)
     compileOnly(libs.kotlin.gradle.plugin)
 }

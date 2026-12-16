@@ -9,7 +9,6 @@ import ru.itis.overdrive.buildlogic.pluginId
 import ru.itis.overdrive.buildlogic.registerUnitTestTask
 import ru.itis.overdrive.buildlogic.versionOf
 
-/** Для модуля :app. */
 class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {

@@ -6,7 +6,6 @@ import ru.itis.overdrive.core.domain.model.DriverStanding
 import ru.itis.overdrive.core.domain.repository.SeasonRepository
 import javax.inject.Inject
 
-/** Личный зачёт сезона ([season] = null — текущий), отсортированный по месту. */
 class GetDriverStandingsUseCase @Inject constructor(
     private val seasonRepository: SeasonRepository,
 ) {

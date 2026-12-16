@@ -33,7 +33,7 @@ internal class SeasonRepositoryImpl @Inject constructor(
         val schedule = cache.load("schedule_$key", ttl(season), JolpicaResponse.serializer(), forceRefresh) {
             api.schedule(key)
         }
-        // Победители всех прошедших гонок — одним запросом.
+        // победители всех гонок одним запросом
         val winnersByRound = cache.load("winners_$key", ttl(season), JolpicaResponse.serializer(), forceRefresh) {
             api.seasonWinners(key)
         }.getOrNull()?.races.orEmpty()
@@ -47,7 +47,7 @@ internal class SeasonRepositoryImpl @Inject constructor(
         val standings = cache.load("driver_standings_$key", ttl(season), JolpicaResponse.serializer(), forceRefresh) {
             api.driverStandings(key)
         }
-        // Фото и цвета команд есть только у текущего сезона (OpenF1).
+        // фото и цвета есть только у текущего сезона (openf1)
         val grid = if (season == null) currentGrid.load().getOrNull() else null
 
         return standings.map { response ->
@@ -70,7 +70,7 @@ internal class SeasonRepositoryImpl @Inject constructor(
             forceRefresh,
         ) { api.constructorStandings(key) }
 
-        // Цвет команды берём у её пилотов из личного зачёта текущего сезона.
+        // цвет команды беру у её пилотов
         val colorByConstructor = if (season == null) {
             getDriverStandings(null, forceRefresh = false).getOrNull().orEmpty()
                 .mapNotNull { standing ->
@@ -104,7 +104,6 @@ internal class SeasonRepositoryImpl @Inject constructor(
 
     private fun seasonKey(season: Int?): String = season?.toString() ?: JolpicaApi.CURRENT
 
-    /** Текущий сезон часто меняется, прошлые — никогда. */
     private fun ttl(season: Int?): Duration = if (season == null) CURRENT_TTL else ARCHIVE_TTL
 
     private companion object {

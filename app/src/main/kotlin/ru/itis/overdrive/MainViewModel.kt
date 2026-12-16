@@ -14,19 +14,12 @@ import ru.itis.overdrive.core.domain.usecase.history.WarmUpHistoryCacheUseCase
 import ru.itis.overdrive.core.domain.usecase.settings.GetThemeModeUseCase
 import javax.inject.Inject
 
-/** Состояние уровня приложения. */
 sealed interface MainUiState {
-    /** Тема и сессия ещё читаются из DataStore (доли секунды при запуске). */
     data object Loading : MainUiState
 
     data class Ready(val themeMode: ThemeMode, val isLoggedIn: Boolean) : MainUiState
 }
 
-/**
- * ViewModel уровня приложения:
- * - следит за темой и за тем, вошёл ли пользователь (от этого зависит стартовый экран);
- * - при запуске в фоне подгружает исторические данные в кэш.
- */
 @HiltViewModel
 class MainViewModel @Inject constructor(
     getThemeMode: GetThemeModeUseCase,
@@ -40,7 +33,7 @@ class MainViewModel @Inject constructor(
         }.stateIn(viewModelScope, SharingStarted.Eagerly, MainUiState.Loading)
 
     init {
-        // Ошибку не показываем: если не получилось — «История» догрузит данные сама при открытии.
+        // в фоне подгружаю архив чемпионов, чтобы история потом открывалась сразу
         viewModelScope.launch { warmUpHistoryCache() }
     }
 }

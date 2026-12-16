@@ -9,10 +9,7 @@ import ru.itis.overdrive.core.domain.repository.HistoryRepository
 import java.text.Normalizer
 import javax.inject.Inject
 
-/**
- * Локальный поиск по всем пилотам и командам за историю (списки кэшируются в Room).
- * Регистр и диакритика не важны: "raikkonen" найдёт «Räikkönen».
- */
+// без учёта регистра и диакритики: raikkonen найдёт räikkönen
 class SearchDriversAndTeamsUseCase @Inject constructor(
     private val historyRepository: HistoryRepository,
 ) {

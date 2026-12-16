@@ -28,14 +28,15 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideJson(): Json = Json {
-        ignoreUnknownKeys = true // в ответах много полей, которые нам не нужны
+        // в ответах куча полей, которые мне не нужны
+        ignoreUnknownKeys = true
         explicitNulls = false
         coerceInputValues = true
     }
 
-    /** Один клиент на всё приложение — и для API, и для картинок (Coil). */
     @Provides
     @Singleton
+    // один клиент на всё: и api, и картинки
     fun provideOkHttpClient(): OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
         .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)

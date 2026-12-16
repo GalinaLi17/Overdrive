@@ -5,10 +5,6 @@ import ru.itis.overdrive.core.domain.model.AuthResult
 import ru.itis.overdrive.core.domain.repository.AuthRepository
 import javax.inject.Inject
 
-/**
- * Регистрация. Проверки по порядку: имя не пустое, email корректный,
- * пароль не короче 6 символов, пароли совпадают, email ещё не занят.
- */
 class RegisterUseCase @Inject constructor(
     private val authRepository: AuthRepository,
 ) {
@@ -19,6 +15,7 @@ class RegisterUseCase @Inject constructor(
         repeatPassword: String,
     ): AuthResult {
         val normalizedEmail = CredentialsValidator.normalizeEmail(email)
+        // проверки по порядку, возвращаю первую ошибку
         val failure = when {
             name.isBlank() -> AuthFailure.EMPTY_NAME
             !CredentialsValidator.isEmailValid(normalizedEmail) -> AuthFailure.INVALID_EMAIL

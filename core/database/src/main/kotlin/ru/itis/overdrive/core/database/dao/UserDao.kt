@@ -10,7 +10,6 @@ import ru.itis.overdrive.core.database.entity.UserEntity
 @Dao
 interface UserDao {
 
-    /** Возвращает id нового пользователя. Если email занят — исключение (уникальный индекс). */
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(user: UserEntity): Long
 

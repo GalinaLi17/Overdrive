@@ -22,7 +22,6 @@ import ru.itis.overdrive.core.domain.repository.SettingsRepository
 import java.time.Clock
 import javax.inject.Singleton
 
-/** Связывает интерфейсы репозиториев из domain с их реализациями. */
 @Module
 @InstallIn(SingletonComponent::class)
 internal abstract class DataModule {
@@ -53,12 +52,12 @@ internal abstract class DataModule {
 
     companion object {
 
-        /** Текущее время. Через DI — чтобы в тестах можно было подставить фиксированное. */
         @Provides
         @Singleton
+        // время через di, чтобы в тестах можно было подставить своё
         fun provideClock(): Clock = Clock.systemDefaultZone()
 
-        @Suppress("InjectDispatcher") // это и есть место, где диспетчер внедряется
+        @Suppress("InjectDispatcher")
         @Provides
         @DefaultDispatcher
         fun provideDefaultDispatcher(): CoroutineDispatcher = Dispatchers.Default

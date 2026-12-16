@@ -7,7 +7,6 @@ import ru.itis.overdrive.buildlogic.libs
 import ru.itis.overdrive.buildlogic.library
 import ru.itis.overdrive.buildlogic.pluginId
 
-/** Включает Jetpack Compose в модуле. */
 class AndroidComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {

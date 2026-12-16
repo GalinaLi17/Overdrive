@@ -10,7 +10,6 @@ import ru.itis.overdrive.core.network.dto.OpenF1DriverDto
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.hours
 
-/** Текущая «сетка» пилотов из OpenF1: фото и цвета команд. */
 internal class CurrentGridSource @Inject constructor(
     private val api: OpenF1Api,
     private val cache: NetworkCache,
@@ -24,12 +23,9 @@ internal class CurrentGridSource @Inject constructor(
     }
 }
 
-/**
- * Сопоставление пилотов Jolpica и OpenF1: сначала по трёхбуквенному коду (VER, HAM),
- * если не совпало — по номеру.
- */
 internal class CurrentGrid(private val drivers: List<OpenF1DriverDto>) {
 
+    // ищу сначала по коду (VER, HAM), потом по номеру
     fun find(driver: Driver): OpenF1DriverDto? =
         drivers.firstOrNull { it.nameAcronym != null && it.nameAcronym.equals(driver.code, ignoreCase = true) }
             ?: drivers.firstOrNull { it.driverNumber != null && it.driverNumber.toString() == driver.number }

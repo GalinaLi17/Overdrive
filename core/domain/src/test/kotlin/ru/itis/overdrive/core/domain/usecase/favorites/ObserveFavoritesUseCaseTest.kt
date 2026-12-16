@@ -23,7 +23,7 @@ class ObserveFavoritesUseCaseTest {
 
         observe().test {
             assertEquals(listOf(ferrari), awaitItem())
-            auth.register("Other", "other@mail.ru", "123456") // вошёл другой пользователь
+            auth.register("Other", "other@mail.ru", "123456")
             assertEquals(emptyList<FavoriteItem>(), awaitItem())
         }
     }

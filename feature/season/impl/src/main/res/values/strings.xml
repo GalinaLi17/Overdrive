@@ -1,5 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="season_title">Сезон</string>
-    <string name="season_placeholder">Лидеры, календарь и таблицы текущего чемпионата появятся на этапе 5.</string>
+    <string name="season_title_year">Сезон %1$d</string>
+    <string name="season_empty">Календарь сезона пока не опубликован</string>
+
+    <string name="season_next_race">Следующая гонка</string>
+    <string name="season_race_today">Гонка сегодня!</string>
+    <string name="season_race_tomorrow">Гонка завтра</string>
+    <plurals name="season_days_left">
+        <item quantity="one">Через %d день</item>
+        <item quantity="few">Через %d дня</item>
+        <item quantity="many">Через %d дней</item>
+        <item quantity="other">Через %d дня</item>
+    </plurals>
+    <string name="season_finished">Сезон завершён</string>
+    <string name="season_finished_year">Сезон %1$d завершён</string>
+    <string name="season_champion">Чемпион мира — %1$s</string>
+    <string name="season_drivers_leader">Лидер личного зачёта</string>
+    <string name="season_constructors_leader">Лидер Кубка конструкторов</string>
+    <string name="season_gap">+%1$s к 2-му месту</string>
+
+    <string name="season_tab_calendar">Календарь</string>
+    <string name="season_tab_drivers">Пилоты</string>
+    <string name="season_tab_constructors">Команды</string>
+    <string name="season_status_past">Прошёл</string>
+    <string name="season_status_next">Следующий</string>
+    <string name="season_status_upcoming">Впереди</string>
+    <string name="season_winner">Победитель: %1$s</string>
+
+    <string name="season_results_title">Результаты гонки</string>
+    <string name="season_points_short">+%1$s очк.</string>
+
+    <string name="season_error_no_internet">Нет подключения к интернету, а сохранённых данных пока нет</string>
+    <string name="season_error_rate_limited">Сервер просит подождать. Попробуйте через минуту</string>
+    <string name="season_error_not_found">Данные не найдены</string>
+    <string name="season_error_unknown">Что-то пошло не так</string>
 </resources>

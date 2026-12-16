@@ -12,7 +12,6 @@ import ru.itis.overdrive.feature.auth.api.RegisterKey
 import ru.itis.overdrive.feature.auth.impl.login.LoginScreen
 import ru.itis.overdrive.feature.auth.impl.register.RegisterScreen
 
-/** Регистрирует экраны входа и регистрации в общей навигации. */
 @Module
 @InstallIn(ActivityRetainedComponent::class)
 internal object AuthNavigationModule {

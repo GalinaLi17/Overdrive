@@ -2,7 +2,6 @@ package ru.itis.overdrive.core.domain.model
 
 import java.time.LocalDate
 
-/** Пилот Формулы-1. */
 data class Driver(
     val id: String,
     val givenName: String,

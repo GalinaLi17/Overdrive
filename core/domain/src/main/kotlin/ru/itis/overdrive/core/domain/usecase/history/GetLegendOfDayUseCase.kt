@@ -9,10 +9,7 @@ import ru.itis.overdrive.core.domain.repository.HistoryRepository
 import java.time.LocalDate
 import javax.inject.Inject
 
-/**
- * «Легенда дня» — один из чемпионов мира. Выбор детерминированный:
- * номер дня с 1970 года по модулю числа чемпионов. Весь день — одна и та же легенда.
- */
+// номер дня по модулю числа чемпионов — весь день одна и та же легенда
 class GetLegendOfDayUseCase @Inject constructor(
     private val historyRepository: HistoryRepository,
 ) {
@@ -28,7 +25,6 @@ class GetLegendOfDayUseCase @Inject constructor(
         }
 
     private suspend fun buildLegend(champions: List<DriverChampion>, date: LocalDate): Legend {
-        // Пилоты с несколькими титулами встречаются один раз; сортировка по id — чтобы порядок был стабильным.
         val titlesByDriver = champions.groupBy { it.driver.id }
         val driverIds = titlesByDriver.keys.sorted()
         val chosenId = driverIds[Math.floorMod(date.toEpochDay(), driverIds.size.toLong()).toInt()]

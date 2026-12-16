@@ -1,6 +1,5 @@
 package ru.itis.overdrive.core.domain.usecase.auth
 
-/** Правила проверки данных для входа и регистрации. */
 internal object CredentialsValidator {
 
     const val MIN_PASSWORD_LENGTH = 6
@@ -11,6 +10,6 @@ internal object CredentialsValidator {
 
     fun isPasswordLongEnough(password: String): Boolean = password.length >= MIN_PASSWORD_LENGTH
 
-    /** Email без пробелов по краям и в нижнем регистре — чтобы "A@B.ru" и "a@b.ru" были одним адресом. */
+    // чтобы A@B.ru и a@b.ru считались одним адресом
     fun normalizeEmail(email: String): String = email.trim().lowercase()
 }

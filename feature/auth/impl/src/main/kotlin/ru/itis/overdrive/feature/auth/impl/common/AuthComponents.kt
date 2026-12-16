@@ -25,11 +25,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
-/**
- * Общий каркас экранов входа/регистрации: форма по центру,
- * на планшетах и раскрытых фолдах — не шире 480dp, с прокруткой при открытой клавиатуре.
- */
 @Composable
+// на планшете и раскрытом фолде форма не растягивается шире 480dp
 internal fun AuthFormLayout(
     title: String,
     subtitle: String,
@@ -67,7 +64,6 @@ internal fun AuthFormLayout(
     }
 }
 
-/** Поле ввода формы. Для пароля скрывает символы. */
 @Composable
 internal fun AuthTextField(
     value: String,

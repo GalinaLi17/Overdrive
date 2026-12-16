@@ -22,5 +22,5 @@ sealed interface RegisterIntent : UiIntent {
     data object Submit : RegisterIntent
 }
 
-/** После регистрации пользователь сразу входит — навигацию переключает app. */
+// после регистрации сразу вход, навигацию переключает app
 sealed interface RegisterEffect : UiEffect

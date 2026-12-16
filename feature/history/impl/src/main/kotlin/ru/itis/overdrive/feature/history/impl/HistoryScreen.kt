@@ -10,7 +10,7 @@ import ru.itis.overdrive.core.designsystem.components.ScreenScaffold
 
 @Composable
 internal fun HistoryScreen() {
-    // Создаём ViewModel: в её init уходит событие screen_view.
+    // viewmodel тут пока только ради screen_view в init
     hiltViewModel<HistoryViewModel>()
 
     ScreenScaffold(title = stringResource(R.string.history_title)) { innerPadding ->

@@ -43,10 +43,7 @@ private val DarkColors = darkColorScheme(
     error = ErrorDark,
 )
 
-/**
- * Тема приложения. Какую тему включить (светлую/тёмную), решает app
- * по настройке пользователя: Системная / Светлая / Тёмная.
- */
+// какую тему включить, решает app по настройке из профиля
 @Composable
 fun OverdriveTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

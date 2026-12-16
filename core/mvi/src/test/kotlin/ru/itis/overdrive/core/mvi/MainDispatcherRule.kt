@@ -9,7 +9,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 
-/** Подменяет главный поток на тестовый, чтобы viewModelScope работал в юнит-тестах. */
+// подменяю Main на тестовый диспетчер, иначе viewModelScope в тестах не работает
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainDispatcherRule(
     private val dispatcher: TestDispatcher = UnconfinedTestDispatcher(),

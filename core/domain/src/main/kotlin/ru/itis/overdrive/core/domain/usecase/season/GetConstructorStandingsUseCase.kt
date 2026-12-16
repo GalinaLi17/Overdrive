@@ -6,7 +6,6 @@ import ru.itis.overdrive.core.domain.model.ConstructorStanding
 import ru.itis.overdrive.core.domain.repository.SeasonRepository
 import javax.inject.Inject
 
-/** Кубок конструкторов сезона ([season] = null — текущий), отсортированный по месту. */
 class GetConstructorStandingsUseCase @Inject constructor(
     private val seasonRepository: SeasonRepository,
 ) {

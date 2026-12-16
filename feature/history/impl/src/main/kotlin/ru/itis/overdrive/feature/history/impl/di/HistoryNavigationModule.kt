@@ -9,7 +9,6 @@ import ru.itis.overdrive.core.navigation.EntryProviderInstaller
 import ru.itis.overdrive.feature.history.api.HistoryKey
 import ru.itis.overdrive.feature.history.impl.HistoryScreen
 
-/** Регистрирует экраны фичи в общей навигации приложения. */
 @Module
 @InstallIn(ActivityRetainedComponent::class)
 internal object HistoryNavigationModule {

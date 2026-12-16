@@ -5,7 +5,6 @@ import ru.itis.overdrive.core.domain.model.ConstructorDetails
 import ru.itis.overdrive.core.domain.repository.DetailsRepository
 import javax.inject.Inject
 
-/** Карточка команды: данные, статистика, история и изображение. */
 class GetConstructorDetailsUseCase @Inject constructor(
     private val detailsRepository: DetailsRepository,
 ) {

@@ -1,8 +1,7 @@
-# Единственное место, где указываются версии зависимостей (требование преподавателя).
-# В build.gradle.kts модулей версии НЕ пишем — только ссылки вида libs.xxx.
+# все версии только тут, в build.gradle.kts модулей пишем только libs.xxx
 
 [versions]
-# --- Android SDK (используются в convention-плагинах) ---
+# --- android sdk (берутся в convention-плагинах) ---
 minSdk = "26"
 targetSdk = "36"
 compileSdk = "37"
@@ -43,7 +42,7 @@ firebaseCrashlyticsPlugin = "3.0.7"
 
 # --- Качество кода и тесты ---
 detekt = "1.23.8"
-# Версия Kotlin, под которую собран detekt 1.23.8 (см. build.gradle.kts)
+# под эту версию котлина собран detekt 1.23.8
 detektKotlin = "2.0.21"
 junit = "4.13.2"
 turbine = "1.2.1"
@@ -77,7 +76,7 @@ coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp"
 navigation3-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "navigation3" }
 navigation3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref = "navigation3" }
 
-# Compose (версии берутся из BOM)
+# Compose (версии из BOM)
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
 compose-ui = { group = "androidx.compose.ui", name = "ui" }
 compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
@@ -99,7 +98,7 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
-# Firebase (версии берутся из BOM)
+# Firebase (версии из BOM)
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
@@ -109,7 +108,7 @@ firebase-perf = { group = "com.google.firebase", name = "firebase-perf" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 
-# Зависимости для build-logic (convention-плагинов)
+# для build-logic
 android-gradle-plugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 
@@ -125,7 +124,7 @@ google-services = { id = "com.google.gms.google-services", version.ref = "google
 firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsPlugin" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 
-# Наши convention-плагины (лежат в build-logic, версия не нужна)
+# свои convention-плагины из build-logic
 overdrive-android-application = { id = "overdrive.android.application" }
 overdrive-android-library = { id = "overdrive.android.library" }
 overdrive-android-compose = { id = "overdrive.android.compose" }

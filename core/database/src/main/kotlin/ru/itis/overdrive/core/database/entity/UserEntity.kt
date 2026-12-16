@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/** Пользователь. Пароль хранится только в виде хэша (соль + PBKDF2), никогда открытым текстом. */
+// пароль храню только как хэш (соль + pbkdf2)
 @Entity(
     tableName = "users",
     indices = [Index(value = ["email"], unique = true)],
