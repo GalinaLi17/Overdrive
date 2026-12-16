@@ -52,7 +52,9 @@ feature:<name>:impl      экраны, ViewModel (MVI), DI фичи
 5. detekt: 0 замечаний. Перед коммитом: `./gradlew detekt unitTest`.
 6. Время в логике берём через инжектируемый `Clock`, а не `System.currentTimeMillis()` — чтобы тестировать.
 7. Строки интерфейса — только в `strings.xml` (русский язык).
-8. Секреты (`google-services.json`, ключи сервисного аккаунта) в репозиторий не коммитим.
+8. Версии библиотек выбираем собранными под Kotlin НЕ новее версии проекта (сейчас 2.3.x):
+   иначе Hilt падает с «Metadata version 2.4.0 … maximum supported 2.3.0» (так было с OkHttp 5.4 и Coil 3.6).
+9. Секреты (`google-services.json`, ключи сервисного аккаунта) в репозиторий не коммитим.
 
 ## MVI-соглашения
 - `XxxState` — data class, полностью описывает экран.
