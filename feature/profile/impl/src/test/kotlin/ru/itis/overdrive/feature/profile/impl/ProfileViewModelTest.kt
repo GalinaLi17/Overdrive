@@ -13,7 +13,11 @@ import org.junit.Before
 import org.junit.Test
 import ru.itis.overdrive.core.analytics.AnalyticsTracker
 import ru.itis.overdrive.core.domain.model.ThemeMode
+import ru.itis.overdrive.core.domain.model.User
+import ru.itis.overdrive.core.domain.repository.AuthRepository
 import ru.itis.overdrive.core.domain.repository.SettingsRepository
+import ru.itis.overdrive.core.domain.usecase.auth.LogoutUseCase
+import ru.itis.overdrive.core.domain.usecase.auth.ObserveCurrentUserUseCase
 import ru.itis.overdrive.core.domain.usecase.settings.GetThemeModeUseCase
 import ru.itis.overdrive.core.domain.usecase.settings.SetThemeModeUseCase
 
@@ -21,6 +25,7 @@ import ru.itis.overdrive.core.domain.usecase.settings.SetThemeModeUseCase
 class ProfileViewModelTest {
 
     private val repository = InMemorySettingsRepository()
+    private val auth = SingleUserAuthRepository()
     private val analytics = RecordingAnalytics()
 
     @Before
@@ -36,6 +41,8 @@ class ProfileViewModelTest {
     private fun createViewModel() = ProfileViewModel(
         getThemeMode = GetThemeModeUseCase(repository),
         setThemeMode = SetThemeModeUseCase(repository),
+        observeCurrentUser = ObserveCurrentUserUseCase(auth),
+        logout = LogoutUseCase(auth),
         analytics = analytics,
     )
 
@@ -63,6 +70,30 @@ class ProfileViewModelTest {
 
         assertEquals(ThemeMode.LIGHT, repository.themeMode.value)
         assertEquals(ThemeMode.LIGHT, viewModel.state.value.themeMode)
+    }
+
+    @Test
+    fun `shows current user and logs out`() {
+        val viewModel = createViewModel()
+
+        assertEquals("Галина", viewModel.state.value.userName)
+        assertEquals("galina@mail.ru", viewModel.state.value.userEmail)
+
+        viewModel.onIntent(ProfileIntent.Logout)
+
+        assertEquals(null, auth.currentUser.value)
+        assertEquals("", viewModel.state.value.userName)
+    }
+
+    private class SingleUserAuthRepository : AuthRepository {
+        val currentUser = MutableStateFlow<User?>(User(1, "Галина", "galina@mail.ru"))
+        override fun observeCurrentUser(): Flow<User?> = currentUser
+        override suspend fun isEmailTaken(email: String) = false
+        override suspend fun register(name: String, email: String, password: String) = error("not used")
+        override suspend fun login(email: String, password: String): User? = null
+        override suspend fun logout() {
+            currentUser.value = null
+        }
     }
 
     private class InMemorySettingsRepository : SettingsRepository {

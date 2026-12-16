@@ -26,8 +26,14 @@ fun OverdriveApp(
     navigator: Navigator,
     entryProviderInstallers: Set<EntryProviderInstaller>,
 ) {
-    // Вкладка определяется по первому экрану в стеке.
+    // Вкладка определяется по первому экрану в стеке. На экранах входа вкладки нет —
+    // тогда нижнюю/боковую панель не показываем.
     val currentTab = TopLevelDestination.entries.firstOrNull { it.key == navigator.backStack.firstOrNull() }
+
+    if (currentTab == null) {
+        OverdriveNavDisplay(navigator, entryProviderInstallers)
+        return
+    }
 
     NavigationSuiteScaffold(
         navigationSuiteItems = {
@@ -41,18 +47,27 @@ fun OverdriveApp(
             }
         },
     ) {
-        NavDisplay(
-            backStack = navigator.backStack,
-            onBack = { navigator.goBack() },
-            entryDecorators = listOf(
-                // Сохраняет состояние экранов (скролл, ввод) при сгибе/повороте
-                rememberSaveableStateHolderNavEntryDecorator(),
-                // Даёт каждому экрану свою ViewModel, которая удаляется, когда экран закрыт
-                rememberViewModelStoreNavEntryDecorator(),
-            ),
-            entryProvider = entryProvider<NavKey> {
-                entryProviderInstallers.forEach { install -> this.install() }
-            },
-        )
+        OverdriveNavDisplay(navigator, entryProviderInstallers)
     }
+}
+
+/** NavDisplay из Navigation 3: показывает верхний экран стека. */
+@Composable
+private fun OverdriveNavDisplay(
+    navigator: Navigator,
+    entryProviderInstallers: Set<EntryProviderInstaller>,
+) {
+    NavDisplay(
+        backStack = navigator.backStack,
+        onBack = { navigator.goBack() },
+        entryDecorators = listOf(
+            // Сохраняет состояние экранов (скролл, ввод) при сгибе/повороте
+            rememberSaveableStateHolderNavEntryDecorator(),
+            // Даёт каждому экрану свою ViewModel, которая удаляется, когда экран закрыт
+            rememberViewModelStoreNavEntryDecorator(),
+        ),
+        entryProvider = entryProvider<NavKey> {
+            entryProviderInstallers.forEach { install -> this.install() }
+        },
+    )
 }

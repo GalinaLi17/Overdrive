@@ -11,6 +11,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -26,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ru.itis.overdrive.core.designsystem.components.PersonAvatar
 import ru.itis.overdrive.core.designsystem.components.ScreenScaffold
 import ru.itis.overdrive.core.designsystem.theme.OverdriveTheme
 import ru.itis.overdrive.core.domain.model.ThemeMode
@@ -58,11 +61,19 @@ internal fun ProfileContent(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            UserCard(name = state.userName, email = state.userEmail)
             ThemeCard(
                 selected = state.themeMode,
                 onSelect = { onIntent(ProfileIntent.ChangeTheme(it)) },
             )
             DataSourcesCard()
+            Button(
+                onClick = { onIntent(ProfileIntent.Logout) },
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.profile_logout))
+            }
             if (showDebugTools) {
                 OutlinedButton(
                     onClick = { onIntent(ProfileIntent.TestCrash) },
@@ -70,6 +81,26 @@ internal fun ProfileContent(
                 ) {
                     Text(stringResource(R.string.profile_test_crash))
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun UserCard(name: String, email: String) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            PersonAvatar(imageUrl = null, name = name, size = 56.dp)
+            Column(modifier = Modifier.padding(start = 16.dp)) {
+                Text(text = name, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    text = email,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
@@ -154,7 +185,7 @@ private fun ThemeMode.labelRes(): Int = when (this) {
 private fun ProfileContentPreview() {
     OverdriveTheme {
         ProfileContent(
-            state = ProfileState(themeMode = ThemeMode.DARK),
+            state = ProfileState(userName = "Галина", userEmail = "galina@mail.ru", themeMode = ThemeMode.DARK),
             onIntent = {},
             showDebugTools = true,
         )

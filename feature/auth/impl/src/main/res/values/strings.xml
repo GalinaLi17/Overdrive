@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_app_title">Overdrive</string>
+    <string name="auth_login_subtitle">Войдите, чтобы следить за сезоном и собирать свой Зал славы</string>
+    <string name="auth_register_title">Регистрация</string>
+    <string name="auth_register_subtitle">Аккаунт хранится только на этом устройстве</string>
+
+    <string name="auth_name">Имя</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Пароль</string>
+    <string name="auth_password_hint">Пароль (не меньше 6 символов)</string>
+    <string name="auth_repeat_password">Повторите пароль</string>
+
+    <string name="auth_login_button">Войти</string>
+    <string name="auth_register_button">Зарегистрироваться</string>
+    <string name="auth_go_to_register">Нет аккаунта? Регистрация</string>
+    <string name="auth_go_to_login">Уже есть аккаунт? Войти</string>
+
+    <string name="auth_error_empty_name">Введите имя</string>
+    <string name="auth_error_invalid_email">Некорректный email</string>
+    <string name="auth_error_short_password">Пароль должен быть не короче 6 символов</string>
+    <string name="auth_error_passwords_mismatch">Пароли не совпадают</string>
+    <string name="auth_error_email_taken">Этот email уже зарегистрирован</string>
+    <string name="auth_error_wrong_credentials">Неверный email или пароль</string>
+</resources>

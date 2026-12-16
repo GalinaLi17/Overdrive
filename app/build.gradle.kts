@@ -34,6 +34,7 @@ dependencies {
     implementation(projects.core.navigation)
 
     // Ключи вкладок верхнего уровня (только api!)
+    implementation(projects.feature.auth.api)
     implementation(projects.feature.season.api)
     implementation(projects.feature.history.api)
     implementation(projects.feature.favorites.api)
