@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.overdrive.android.library)
     alias(libs.plugins.overdrive.hilt)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 dependencies {
@@ -10,4 +11,5 @@ dependencies {
     implementation(projects.core.database)
     implementation(projects.core.datastore)
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.serialization.json)
 }

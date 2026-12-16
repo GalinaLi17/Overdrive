@@ -29,6 +29,7 @@ dependencies {
     implementation(projects.core.domain)
     implementation(projects.core.data)
     implementation(projects.core.analytics)
+    implementation(projects.core.network)
     implementation(projects.core.designsystem)
     implementation(projects.core.navigation)
 
@@ -54,6 +55,8 @@ dependencies {
     implementation(libs.navigation3.runtime)
     implementation(libs.navigation3.ui)
     implementation(libs.compose.material3.adaptive.navigation.suite)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)

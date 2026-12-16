@@ -5,5 +5,8 @@ plugins {
 
 dependencies {
     implementation(projects.core.common)
-    // Room добавим на этапе 3
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+    implementation(libs.kotlinx.coroutines.core)
 }
