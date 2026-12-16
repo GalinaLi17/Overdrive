@@ -1,17 +1,15 @@
-# Конфиг detekt. Берётся стандартный конфиг (buildUponDefaultConfig = true),
-# а здесь только то, что мы в нём меняем.
+# стандартный конфиг detekt (buildUponDefaultConfig = true), тут только мои правки
 
 build:
-  # Требование преподавателя: ни одного замечания, иначе сборка падает.
+  # ни одного замечания, иначе сборка падает
   maxIssues: 0
 
 config:
   validation: true
   warningsAsErrors: false
 
-# --- Поправки под Jetpack Compose ---
-# Composable-функции по соглашению пишутся с большой буквы (WelcomeScreen),
-# часто имеют много параметров и числа размеров (16.dp) — это не ошибки.
+# поправки под compose: composable-функции пишутся с большой буквы,
+# у них много параметров и числа вроде 16.dp — это не ошибки
 
 naming:
   FunctionNaming:

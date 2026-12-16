@@ -1,7 +1,6 @@
 import io.gitlab.arturbosch.detekt.Detekt
 
-// Корневой файл сборки: объявляем плагины (apply false = "положить на полку, но не включать").
-// Включают их модули — через наши convention-плагины.
+// все плагины объявлены тут, а включаются уже в модулях через convention-плагины
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
@@ -15,8 +14,7 @@ plugins {
     alias(libs.plugins.detekt)
 }
 
-// detekt запускается один раз из корня и проверяет исходники всех модулей.
-// Команда: ./gradlew detekt
+// detekt запускаю один раз из корня сразу по всем модулям: ./gradlew detekt
 detekt {
     buildUponDefaultConfig = true
     config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
@@ -41,9 +39,8 @@ tasks.withType<Detekt>().configureEach {
     }
 }
 
-// detekt 1.23.8 собран под Kotlin 2.0.21, а проект на Kotlin 2.3.
-// Заставляем detekt использовать "свою" версию Kotlin, чтобы не было конфликта.
 val detektKotlinVersion = libs.versions.detektKotlin.get()
+// detekt 1.23.8 собран под kotlin 2.0.21, без этого ругается на версию котлина в проекте
 configurations.matching { it.name == "detekt" }.configureEach {
     resolutionStrategy.eachDependency {
         if (requested.group == "org.jetbrains.kotlin") {

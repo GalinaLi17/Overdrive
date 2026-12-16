@@ -23,7 +23,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "Overdrive"
 
-// Позволяет писать в зависимостях projects.core.common вместо project(":core:common")
+// чтобы писать projects.core.common вместо строк с путями
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(":app")

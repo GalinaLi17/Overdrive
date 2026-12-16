@@ -19,3 +19,4 @@ app/google-services.json
 *.jks
 *.keystore
 secrets/
+*.hprof

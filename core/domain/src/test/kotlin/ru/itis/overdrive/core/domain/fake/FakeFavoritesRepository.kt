@@ -7,7 +7,6 @@ import ru.itis.overdrive.core.domain.model.FavoriteItem
 import ru.itis.overdrive.core.domain.model.FavoriteType
 import ru.itis.overdrive.core.domain.repository.FavoritesRepository
 
-/** Избранное в памяти: userId -> список. */
 class FakeFavoritesRepository : FavoritesRepository {
 
     private val data = MutableStateFlow<Map<Long, List<FavoriteItem>>>(emptyMap())

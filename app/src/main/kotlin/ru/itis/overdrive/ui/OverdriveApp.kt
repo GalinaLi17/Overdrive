@@ -14,20 +14,12 @@ import ru.itis.overdrive.core.navigation.EntryProviderInstaller
 import ru.itis.overdrive.core.navigation.Navigator
 import ru.itis.overdrive.navigation.TopLevelDestination
 
-/**
- * Каркас приложения.
- *
- * NavigationSuiteScaffold сам выбирает вид навигации по ширине окна:
- * телефон — нижняя панель, планшет/раскрытый фолд — боковая NavigationRail.
- * Внутри — NavDisplay из Navigation 3, который показывает верхний экран стека.
- */
 @Composable
 fun OverdriveApp(
     navigator: Navigator,
     entryProviderInstallers: Set<EntryProviderInstaller>,
 ) {
-    // Вкладка определяется по первому экрану в стеке. На экранах входа вкладки нет —
-    // тогда нижнюю/боковую панель не показываем.
+    // на экранах входа вкладки нет -> панель навигации не показываю
     val currentTab = TopLevelDestination.entries.firstOrNull { it.key == navigator.backStack.firstOrNull() }
 
     if (currentTab == null) {
@@ -35,6 +27,7 @@ fun OverdriveApp(
         return
     }
 
+    // сам выбирает нижнюю панель или боковую (на широком экране)
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             TopLevelDestination.entries.forEach { destination ->
@@ -51,7 +44,6 @@ fun OverdriveApp(
     }
 }
 
-/** NavDisplay из Navigation 3: показывает верхний экран стека. */
 @Composable
 private fun OverdriveNavDisplay(
     navigator: Navigator,
@@ -61,9 +53,9 @@ private fun OverdriveNavDisplay(
         backStack = navigator.backStack,
         onBack = { navigator.goBack() },
         entryDecorators = listOf(
-            // Сохраняет состояние экранов (скролл, ввод) при сгибе/повороте
+            // сохраняет скролл и ввод при повороте/сгибе
             rememberSaveableStateHolderNavEntryDecorator(),
-            // Даёт каждому экрану свою ViewModel, которая удаляется, когда экран закрыт
+            // у каждого экрана своя viewmodel, иначе init (и screen_view) срабатывал бы один раз
             rememberViewModelStoreNavEntryDecorator(),
         ),
         entryProvider = entryProvider<NavKey> {

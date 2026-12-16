@@ -10,7 +10,6 @@ import org.gradle.kotlin.dsl.getByType
 
 internal val JAVA_VERSION = JavaVersion.VERSION_17
 
-/** Каталог версий gradle/libs.versions.toml. */
 internal val Project.libs: VersionCatalog
     get() = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
@@ -23,9 +22,6 @@ internal fun VersionCatalog.library(alias: String): Provider<MinimalExternalModu
 internal fun VersionCatalog.pluginId(alias: String): String =
     findPlugin(alias).get().get().pluginId
 
-/**
- * Пакет модуля строится из его пути:
- * :feature:auth:impl -> ru.itis.overdrive.feature.auth.impl
- */
+// :feature:auth:impl -> ru.itis.overdrive.feature.auth.impl
 internal val Project.overdriveNamespace: String
     get() = "ru.itis.overdrive" + path.replace(':', '.').replace('-', '_')

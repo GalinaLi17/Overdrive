@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import ru.itis.overdrive.core.designsystem.R
 import ru.itis.overdrive.core.designsystem.theme.OverdriveTheme
 
-/** Состояние экрана «Ошибка» с кнопкой «Повторить». */
 @Composable
 fun ErrorState(
     message: String,

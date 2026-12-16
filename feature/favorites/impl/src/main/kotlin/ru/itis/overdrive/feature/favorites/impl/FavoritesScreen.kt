@@ -10,7 +10,7 @@ import ru.itis.overdrive.core.designsystem.components.ScreenScaffold
 
 @Composable
 internal fun FavoritesScreen() {
-    // Создаём ViewModel: в её init уходит событие screen_view.
+    // viewmodel тут пока только ради screen_view в init
     hiltViewModel<FavoritesViewModel>()
 
     ScreenScaffold(title = stringResource(R.string.favorites_title)) { innerPadding ->

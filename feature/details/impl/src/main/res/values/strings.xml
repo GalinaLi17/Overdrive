@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="details_driver_title">Пилот</string>
+    <string name="details_constructor_title">Команда</string>
+    <string name="details_placeholder">Карточка с биографией и статистикой появится на этапе 6.</string>
+</resources>

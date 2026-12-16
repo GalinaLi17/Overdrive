@@ -5,7 +5,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import ru.itis.overdrive.core.domain.model.User
 import ru.itis.overdrive.core.domain.repository.AuthRepository
 
-/** Подделка авторизации: пользователи и пароли хранятся в памяти. */
 class FakeAuthRepository : AuthRepository {
 
     private val users = mutableListOf<Pair<User, String>>()

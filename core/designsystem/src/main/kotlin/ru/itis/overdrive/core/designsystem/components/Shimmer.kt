@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ru.itis.overdrive.core.designsystem.theme.OverdriveTheme
 
-/** Прямоугольник с бегущим бликом — «скелет» контента во время загрузки. */
 @Composable
+// серый блок с бегущим бликом, пока грузится
 fun ShimmerBox(modifier: Modifier = Modifier) {
     val transition = rememberInfiniteTransition(label = "shimmer")
     val progress by transition.animateFloat(
@@ -55,7 +55,6 @@ fun ShimmerBox(modifier: Modifier = Modifier) {
     )
 }
 
-/** Список из нескольких «скелетов» строк — для экранов со списками. */
 @Composable
 fun ShimmerList(
     modifier: Modifier = Modifier,

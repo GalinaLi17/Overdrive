@@ -42,7 +42,7 @@ class GetLegendOfDayUseCaseTest {
 
     @Test
     fun `next day gives next champion and titles are grouped`() = runTest {
-        // Чемпионы по id: [prost, senna]. День N и N+1 дают разных.
+        // по id порядок [prost, senna], соседние дни дают разных
         val first = legendOn("2026-12-13")
         val second = legendOn("2026-12-14")
 

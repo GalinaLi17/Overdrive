@@ -5,7 +5,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import ru.itis.overdrive.core.analytics.AnalyticsTracker
 import javax.inject.Inject
 
-/** Временная ViewModel. Полноценный MVI-экран появится на своём этапе. */
+// заглушка, нормальный экран истории будет на этапе 7
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
     analytics: AnalyticsTracker,

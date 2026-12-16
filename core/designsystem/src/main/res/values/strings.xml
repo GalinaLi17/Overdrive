@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="designsystem_retry">Повторить</string>
+    <string name="designsystem_back">Назад</string>
+    <plurals name="designsystem_wins">
+        <item quantity="one">%d победа</item>
+        <item quantity="few">%d победы</item>
+        <item quantity="many">%d побед</item>
+        <item quantity="other">%d победы</item>
+    </plurals>
 </resources>

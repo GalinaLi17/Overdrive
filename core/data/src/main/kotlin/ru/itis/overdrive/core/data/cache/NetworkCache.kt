@@ -11,12 +11,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration
 
-/**
- * Стратегия «сначала кэш»:
- * 1. Есть свежие данные в Room (моложе [maxAge]) и не просили обновить — отдаём их, сеть не трогаем.
- * 2. Иначе идём в сеть и сохраняем ответ в Room.
- * 3. Сеть не ответила — отдаём старые данные из кэша (офлайн-режим), а если их нет — ошибку.
- */
+// сначала кэш: если данные свежие — в сеть не хожу.
+// иначе иду в сеть, а если её нет — отдаю старый кэш (так работает офлайн)
 @Singleton
 internal class NetworkCache @Inject constructor(
     private val cacheDao: CacheDao,
@@ -49,6 +45,6 @@ internal class NetworkCache @Inject constructor(
         try {
             json.decodeFromString(serializer, text)
         } catch (ignored: SerializationException) {
-            null // формат кэша устарел — просто загрузим заново
+            null // формат кэша устарел — просто загружу заново
         }
 }

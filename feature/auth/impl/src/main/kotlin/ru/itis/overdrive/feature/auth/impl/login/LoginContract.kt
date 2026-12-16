@@ -18,8 +18,5 @@ sealed interface LoginIntent : UiIntent {
     data object Submit : LoginIntent
 }
 
-/**
- * После успешного входа сессия сохраняется, и app сам переключает навигацию на «Сезон»,
- * поэтому отдельного события «вход выполнен» не нужно.
- */
+// эффектов нет: после входа app сам переключает навигацию на сезон
 sealed interface LoginEffect : UiEffect

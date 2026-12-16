@@ -3,7 +3,6 @@ package ru.itis.overdrive.core.network.dto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** Ответ Wikipedia REST: https://en.wikipedia.org/api/rest_v1/page/summary/{title} */
 @Serializable
 data class WikiSummaryDto(
     val title: String = "",

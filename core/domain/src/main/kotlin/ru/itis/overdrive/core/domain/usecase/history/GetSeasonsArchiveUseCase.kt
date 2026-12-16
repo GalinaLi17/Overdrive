@@ -8,13 +8,7 @@ import ru.itis.overdrive.core.domain.repository.SeasonRepository
 import java.time.Instant
 import javax.inject.Inject
 
-/**
- * Архив сезонов: от последнего ЗАВЕРШЁННОГО сезона до 1950 года,
- * у каждого — чемпион и команда-чемпион.
- *
- * Текущий сезон попадает в архив, только когда все его гонки прошли
- * (иначе «чемпионом» оказался бы просто текущий лидер).
- */
+// текущий сезон попадает в архив, только когда все гонки прошли (иначе там просто лидер)
 class GetSeasonsArchiveUseCase @Inject constructor(
     private val historyRepository: HistoryRepository,
     private val seasonRepository: SeasonRepository,

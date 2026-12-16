@@ -3,13 +3,7 @@ package ru.itis.overdrive.core.network.dto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/*
- * DTO (Data Transfer Object) — точная копия JSON, который присылает Jolpica (формат Ergast).
- * Все числа в этом API приходят строками ("1", "437"), поэтому здесь String.
- * В модели domain их превращает маппер в core:data.
- */
-
-/** Общая «обёртка» любого ответа Jolpica: {"MRData": {...}}. */
+// все числа в jolpica приходят строками, в нормальные типы превращаю в маппере (core:data)
 @Serializable
 data class JolpicaResponse(
     @SerialName("MRData") val mrData: MrDataDto,

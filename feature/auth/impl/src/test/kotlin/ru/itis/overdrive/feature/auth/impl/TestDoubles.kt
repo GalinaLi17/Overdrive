@@ -6,7 +6,6 @@ import ru.itis.overdrive.core.analytics.AnalyticsTracker
 import ru.itis.overdrive.core.domain.model.User
 import ru.itis.overdrive.core.domain.repository.AuthRepository
 
-/** Авторизация в памяти для тестов ViewModel. */
 internal class InMemoryAuthRepository : AuthRepository {
     private val users = mutableMapOf<String, Pair<User, String>>()
     val currentUser = MutableStateFlow<User?>(null)

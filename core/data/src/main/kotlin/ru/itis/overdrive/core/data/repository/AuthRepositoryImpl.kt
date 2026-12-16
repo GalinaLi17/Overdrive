@@ -13,10 +13,7 @@ import ru.itis.overdrive.core.domain.model.User
 import ru.itis.overdrive.core.domain.repository.AuthRepository
 import javax.inject.Inject
 
-/**
- * Эмуляция авторизации (у Jolpica её нет): пользователи — в Room,
- * id вошедшего пользователя (сессия) — в DataStore, поэтому вход «запоминается».
- */
+// у jolpica нет авторизации, поэтому эмулирую: пользователи в room, сессия в datastore
 internal class AuthRepositoryImpl @Inject constructor(
     private val userDao: UserDao,
     private val preferences: OverdrivePreferencesDataSource,

@@ -4,10 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 
-/**
- * Элемент «Зала славы». Ключ — (пользователь, тип, id): один пилот у пользователя только один раз.
- * При удалении пользователя его избранное удаляется автоматически (CASCADE).
- */
+// избранное привязано к пользователю, при его удалении чистится само (cascade)
 @Entity(
     tableName = "favorites",
     primaryKeys = ["userId", "type", "itemId"],
@@ -23,7 +20,6 @@ import androidx.room.Index
 )
 data class FavoriteEntity(
     val userId: Long,
-    /** "DRIVER" или "CONSTRUCTOR". */
     val type: String,
     val itemId: String,
     val name: String,

@@ -55,7 +55,7 @@ internal class HistoryRepositoryImpl @Inject constructor(
             .flatMap { getAllConstructors() }
             .map { }
 
-    /** Jolpica отдаёт максимум 100 записей за раз — листаем страницы, пока не получим все. */
+    // jolpica отдаёт по 100 записей, листаю страницы, пока не наберу все
     private suspend fun loadAllPages(request: suspend (offset: Int) -> JolpicaResponse): List<JolpicaResponse> {
         val pages = mutableListOf<JolpicaResponse>()
         var offset = 0

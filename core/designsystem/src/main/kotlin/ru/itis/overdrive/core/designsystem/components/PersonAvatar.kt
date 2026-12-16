@@ -17,11 +17,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import ru.itis.overdrive.core.designsystem.theme.OverdriveTheme
 
-/**
- * Круглое фото пилота (или логотип команды) через Coil 3.
- * Под картинкой всегда лежат инициалы: если фото нет или оно не загрузилось — видны они (это «заглушка»).
- */
 @Composable
+// под фото всегда лежат инициалы: если фото нет или не загрузилось — видно их
 fun PersonAvatar(
     imageUrl: String?,
     name: String,
@@ -51,7 +48,6 @@ fun PersonAvatar(
     }
 }
 
-/** "Ayrton Senna" -> "AS", "McLaren" -> "MC". */
 internal fun initialsOf(name: String): String {
     val words = name.trim().split(" ").filter { it.isNotBlank() }
     return when {

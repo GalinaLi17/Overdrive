@@ -33,7 +33,6 @@ import ru.itis.overdrive.core.designsystem.components.ScreenScaffold
 import ru.itis.overdrive.core.designsystem.theme.OverdriveTheme
 import ru.itis.overdrive.core.domain.model.ThemeMode
 
-/** Обёртка: берёт ViewModel и передаёт состояние в «глупый» ProfileContent. */
 @Composable
 internal fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -44,8 +43,8 @@ internal fun ProfileScreen(viewModel: ProfileViewModel = hiltViewModel()) {
     )
 }
 
-/** Сам экран. Ничего не знает о ViewModel — только рисует state и сообщает о действиях. */
 @Composable
+// сам экран ничего не знает про viewmodel — только рисует state
 internal fun ProfileContent(
     state: ProfileState,
     onIntent: (ProfileIntent) -> Unit,

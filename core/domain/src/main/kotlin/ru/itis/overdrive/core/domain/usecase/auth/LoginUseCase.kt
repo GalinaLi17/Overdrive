@@ -5,7 +5,6 @@ import ru.itis.overdrive.core.domain.model.AuthResult
 import ru.itis.overdrive.core.domain.repository.AuthRepository
 import javax.inject.Inject
 
-/** Вход по email и паролю. */
 class LoginUseCase @Inject constructor(
     private val authRepository: AuthRepository,
 ) {

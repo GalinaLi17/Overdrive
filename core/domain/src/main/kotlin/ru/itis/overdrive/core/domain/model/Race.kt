@@ -2,7 +2,6 @@ package ru.itis.overdrive.core.domain.model
 
 import java.time.Instant
 
-/** Этап чемпионата (Гран-при). */
 data class Race(
     val season: Int,
     val round: Int,
@@ -10,8 +9,8 @@ data class Race(
     val circuitName: String,
     val locality: String,
     val country: String,
-    /** Время старта гонки (UTC). Если время неизвестно — полночь дня гонки по UTC. */
+    // utc, если времени нет — полночь
     val startsAt: Instant,
-    /** Победитель — только у прошедших этапов. */
+    // только у прошедших
     val winner: Driver? = null,
 )

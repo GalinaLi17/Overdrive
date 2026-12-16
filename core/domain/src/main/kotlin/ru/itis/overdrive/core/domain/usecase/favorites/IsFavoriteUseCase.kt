@@ -9,7 +9,6 @@ import ru.itis.overdrive.core.domain.repository.AuthRepository
 import ru.itis.overdrive.core.domain.repository.FavoritesRepository
 import javax.inject.Inject
 
-/** Находится ли пилот/команда в «Зале славы» текущего пользователя (для звезды на карточке). */
 class IsFavoriteUseCase @Inject constructor(
     private val authRepository: AuthRepository,
     private val favoritesRepository: FavoritesRepository,

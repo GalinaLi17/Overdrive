@@ -8,10 +8,7 @@ import ru.itis.overdrive.core.domain.repository.AuthRepository
 import ru.itis.overdrive.core.domain.repository.FavoritesRepository
 import javax.inject.Inject
 
-/**
- * Добавляет в «Зал славы» или убирает из него (для текущего пользователя).
- * Возвращает новое состояние: true — теперь в избранном.
- */
+// возвращает новое состояние: true — теперь в избранном
 class ToggleFavoriteUseCase @Inject constructor(
     private val authRepository: AuthRepository,
     private val favoritesRepository: FavoritesRepository,

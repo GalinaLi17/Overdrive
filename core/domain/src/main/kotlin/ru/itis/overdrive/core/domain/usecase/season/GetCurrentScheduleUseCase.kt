@@ -5,7 +5,6 @@ import ru.itis.overdrive.core.domain.model.Race
 import ru.itis.overdrive.core.domain.repository.SeasonRepository
 import javax.inject.Inject
 
-/** Календарь текущего сезона (у прошедших этапов заполнен победитель). */
 class GetCurrentScheduleUseCase @Inject constructor(
     private val seasonRepository: SeasonRepository,
 ) {

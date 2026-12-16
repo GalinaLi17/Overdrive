@@ -3,10 +3,7 @@ package ru.itis.overdrive.core.network.interceptor
 import okhttp3.Interceptor
 import okhttp3.Response
 
-/**
- * Добавляет заголовок User-Agent ко всем запросам.
- * Википедия (и её сервер картинок) отклоняет запросы без понятного User-Agent.
- */
+// без user-agent википедия отвечает 403
 internal class UserAgentInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response =
         chain.proceed(

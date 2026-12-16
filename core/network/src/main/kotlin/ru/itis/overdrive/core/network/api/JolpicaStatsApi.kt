@@ -5,13 +5,8 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 import ru.itis.overdrive.core.network.dto.JolpicaResponse
 
-/**
- * Jolpica: статистика карьеры пилотов и команд для карточек.
- * Большинство запросов нужны только ради MRData.total, поэтому limit = 1.
- */
+// для карточек нужен только MRData.total, поэтому limit = 1
 interface JolpicaStatsApi {
-
-    // --- Статистика пилота: берём только MRData.total, поэтому limit = 1 ---
 
     @GET("drivers/{id}.json")
     suspend fun driver(@Path("id") id: String): JolpicaResponse
@@ -27,8 +22,6 @@ interface JolpicaStatsApi {
         @Path("id") id: String,
         @Query("limit") limit: Int = JolpicaApi.MAX_LIMIT,
     ): JolpicaResponse
-
-    // --- Статистика команды ---
 
     @GET("constructors/{id}.json")
     suspend fun constructor(@Path("id") id: String): JolpicaResponse

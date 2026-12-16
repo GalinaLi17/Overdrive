@@ -10,13 +10,7 @@ import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 import javax.inject.Inject
 
-/**
- * Хэширование паролей алгоритмом PBKDF2 (стандарт для хранения паролей).
- *
- * Для каждого пароля генерируется случайная «соль», поэтому одинаковые пароли
- * дают разные хэши. В базе хранится строка "соль:хэш" — сам пароль нигде не сохраняется.
- * Вычисление намеренно «тяжёлое» (много итераций), чтобы подбор пароля был долгим.
- */
+// pbkdf2 с солью: одинаковые пароли дают разные хэши, сам пароль нигде не хранится
 class PasswordHasher @Inject constructor(
     @param:DefaultDispatcher private val dispatcher: CoroutineDispatcher,
 ) {

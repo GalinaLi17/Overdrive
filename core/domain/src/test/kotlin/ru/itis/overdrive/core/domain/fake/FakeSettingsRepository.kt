@@ -5,7 +5,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import ru.itis.overdrive.core.domain.model.ThemeMode
 import ru.itis.overdrive.core.domain.repository.SettingsRepository
 
-/** Подделка репозитория для тестов: хранит тему в памяти. */
 class FakeSettingsRepository(initial: ThemeMode = ThemeMode.SYSTEM) : SettingsRepository {
 
     private val themeMode = MutableStateFlow(initial)

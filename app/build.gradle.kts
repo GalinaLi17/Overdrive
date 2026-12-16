@@ -6,8 +6,7 @@ plugins {
     alias(libs.plugins.firebase.crashlytics)
 }
 
-// В CI номер сборки = номер запуска GitHub Actions, чтобы в App Distribution
-// каждая сборка имела новую версию. Локально всегда 1.
+// в CI номер сборки = номер запуска GitHub Actions, чтобы в App Distribution версии росли
 val buildNumber = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toIntOrNull() ?: 1
 
 android {
@@ -33,7 +32,7 @@ dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.core.navigation)
 
-    // Ключи вкладок верхнего уровня (только api!)
+    // от фич app знает только api (ключи вкладок)
     implementation(projects.feature.auth.api)
     implementation(projects.feature.season.api)
     implementation(projects.feature.history.api)

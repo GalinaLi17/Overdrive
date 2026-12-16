@@ -3,13 +3,8 @@ package ru.itis.overdrive.core.network.interceptor
 import okhttp3.Interceptor
 import okhttp3.Response
 
-/**
- * Бережёт лимиты Jolpica (около 4 запросов в секунду):
- * 1) между запросами к api.jolpi.ca выдерживает паузу;
- * 2) если сервер ответил 429 (слишком много запросов) — ждёт и повторяет.
- *
- * Запросы к другим сайтам (Википедия, OpenF1, картинки) не задерживаются.
- */
+// у jolpica лимит ~4 запроса в секунду: делаю паузу между запросами
+// и повторяю при 429. остальные сайты не трогаю
 internal class RateLimitInterceptor : Interceptor {
 
     private val lock = Any()

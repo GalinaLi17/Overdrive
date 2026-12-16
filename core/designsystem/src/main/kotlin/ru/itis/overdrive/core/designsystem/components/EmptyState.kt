@@ -21,7 +21,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.itis.overdrive.core.designsystem.theme.OverdriveTheme
 
-/** Состояние экрана «Пусто»: иконка, заголовок и подсказка. */
 @Composable
 fun EmptyState(
     title: String,

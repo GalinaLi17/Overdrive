@@ -20,14 +20,12 @@ import ru.itis.overdrive.feature.season.api.SeasonKey
 import ru.itis.overdrive.ui.OverdriveApp
 import javax.inject.Inject
 
-/** Единственная Activity. Весь UI — на Compose. */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var navigator: Navigator
 
-    /** Экраны, которые зарегистрировали все фичи (через @IntoSet в их impl-модулях). */
     @Inject
     lateinit var entryProviderInstallers: Set<@JvmSuppressWildcards EntryProviderInstaller>
 
@@ -41,9 +39,8 @@ class MainActivity : ComponentActivity() {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             val state = uiState
 
-            // Пока читаются тема и сессия (доли секунды), ничего не рисуем — так нет «мигания».
+            // пока тема и сессия не прочитались, ничего не рисую — так нет мигания
             if (state is MainUiState.Ready) {
-                // Вошёл/вышел пользователь — переключаем навигацию.
                 LaunchedEffect(state.isLoggedIn) { syncNavigationWithSession(state.isLoggedIn) }
 
                 val darkTheme = when (state.themeMode) {
@@ -63,10 +60,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /**
-     * Не вошёл → экран входа. Вошёл → «Сезон» (если сейчас открыт вход/регистрация или стек пуст).
-     * При повороте экрана или сгибе фолда стек не трогаем — пользователь остаётся там, где был.
-     */
+    // вышла -> экран входа, вошла -> сезон.
+    // при повороте и сгибе фолда стек не трогаю
     private fun syncNavigationWithSession(isLoggedIn: Boolean) {
         val current = navigator.currentKey
         val onAuthScreen = current != null && current in AuthKeys

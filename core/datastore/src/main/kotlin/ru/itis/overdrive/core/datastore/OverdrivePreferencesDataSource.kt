@@ -13,30 +13,23 @@ import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Маленькие настройки приложения в DataStore (файл "ключ — значение" на устройстве):
- * выбранная тема и id вошедшего пользователя (сессия).
- *
- * Здесь только «сырые» значения (строки, числа). Превращение в модели domain — в core:data.
- */
+// в datastore лежат только тема и id вошедшего пользователя
 @Singleton
 class OverdrivePreferencesDataSource @Inject constructor(
     private val dataStore: DataStore<Preferences>,
 ) {
 
     private val safeData: Flow<Preferences> = dataStore.data.catch { error ->
-        // Если файл повреждён или не читается — работаем как с пустыми настройками.
+        // если файл не читается — считаем, что настроек нет
         if (error is IOException) emit(emptyPreferences()) else throw error
     }
 
-    /** Название темы (SYSTEM / LIGHT / DARK) или null, если ещё не выбирали. */
     val themeMode: Flow<String?> = safeData.map { it[Keys.THEME_MODE] }
 
     suspend fun setThemeMode(value: String) {
         dataStore.edit { it[Keys.THEME_MODE] = value }
     }
 
-    /** id вошедшего пользователя или null, если никто не вошёл. */
     val sessionUserId: Flow<Long?> = safeData.map { it[Keys.SESSION_USER_ID] }
 
     suspend fun setSessionUserId(userId: Long?) {

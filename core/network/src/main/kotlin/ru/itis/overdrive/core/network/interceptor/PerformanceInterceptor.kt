@@ -4,11 +4,8 @@ import com.google.firebase.perf.FirebasePerformance
 import okhttp3.Interceptor
 import okhttp3.Response
 
-/**
- * Замеряет каждый сетевой запрос в Firebase Performance (время, код ответа, размер).
- * Обычно это делает Gradle-плагин Performance, но он плохо совместим с AGP 9,
- * поэтому делаем то же самое вручную.
- */
+// замеры запросов для firebase performance.
+// gradle-плагин perf с agp 9 не дружит, поэтому вручную
 internal class PerformanceInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()

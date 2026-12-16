@@ -4,4 +4,5 @@ plugins {
 
 dependencies {
     implementation(projects.feature.season.api)
+    implementation(projects.feature.details.api)
 }

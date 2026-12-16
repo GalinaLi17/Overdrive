@@ -7,7 +7,6 @@ import ru.itis.overdrive.core.domain.model.DriverStanding
 import ru.itis.overdrive.core.domain.model.Race
 import java.time.Instant
 
-/** Готовые тестовые данные, чтобы не повторять их в каждом тесте. */
 object TestData {
 
     fun driver(id: String, given: String = "Given", family: String = id.replaceFirstChar { it.uppercase() }) = Driver(

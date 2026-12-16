@@ -7,11 +7,7 @@ import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 
-/**
- * Ищет ближайшую ещё не стартовавшую гонку и считает, сколько дней до неё
- * (по календарным дням в часовом поясе пользователя).
- * Время передаётся снаружи ([now]) — так use case легко проверить тестами.
- */
+// now передаю снаружи, чтобы можно было протестировать
 class GetNextRaceUseCase @Inject constructor() {
 
     operator fun invoke(

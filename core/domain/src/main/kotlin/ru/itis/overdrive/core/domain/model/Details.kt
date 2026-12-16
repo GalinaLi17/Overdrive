@@ -1,6 +1,5 @@
 package ru.itis.overdrive.core.domain.model
 
-/** Статистика карьеры — общая для пилота и команды. */
 data class CareerStats(
     val titles: Int,
     val wins: Int,
@@ -9,7 +8,6 @@ data class CareerStats(
     val lastSeason: Int?,
 )
 
-/** Карточка пилота. */
 data class DriverDetails(
     val driver: Driver,
     val stats: CareerStats,
@@ -17,7 +15,6 @@ data class DriverDetails(
     val bio: String?,
 )
 
-/** Карточка команды. */
 data class ConstructorDetails(
     val constructor: Constructor,
     val stats: CareerStats,

@@ -5,17 +5,13 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 import ru.itis.overdrive.core.network.dto.JolpicaResponse
 
-/**
- * Jolpica F1 (замена Ergast): https://api.jolpi.ca/ergast/f1/
- * [season] — год ("2026") или "current".
- * Важно: таблицы (standings) в Jolpica работают только с указанным сезоном.
- */
+// season — год или "current".
+// !!! standings работают только с указанным сезоном, без года jolpica отдаёт ошибку
 interface JolpicaApi {
 
     @GET("{season}.json")
     suspend fun schedule(@Path("season") season: String, @Query("limit") limit: Int = MAX_LIMIT): JolpicaResponse
 
-    /** Победители всех гонок сезона (результаты с позицией 1). */
     @GET("{season}/results/1.json")
     suspend fun seasonWinners(@Path("season") season: String, @Query("limit") limit: Int = MAX_LIMIT): JolpicaResponse
 
@@ -28,11 +24,9 @@ interface JolpicaApi {
         @Query("limit") limit: Int = MAX_LIMIT,
     ): JolpicaResponse
 
-    /** Чемпион мира сезона (1-е место итоговой таблицы). */
     @GET("{season}/driverStandings/1.json")
     suspend fun driverChampion(@Path("season") season: Int): JolpicaResponse
 
-    /** Обладатель Кубка конструкторов сезона. */
     @GET("{season}/constructorStandings/1.json")
     suspend fun constructorChampion(@Path("season") season: Int): JolpicaResponse
 
@@ -56,7 +50,7 @@ interface JolpicaApi {
         const val BASE_URL = "https://api.jolpi.ca/ergast/f1/"
         const val CURRENT = "current"
 
-        /** Jolpica отдаёт не больше 100 записей за запрос. */
+        // больше 100 записей за раз jolpica не отдаёт
         const val MAX_LIMIT = 100
     }
 }

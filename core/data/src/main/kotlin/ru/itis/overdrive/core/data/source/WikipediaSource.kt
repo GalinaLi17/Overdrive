@@ -11,7 +11,6 @@ import java.net.URLDecoder
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.days
 
-/** Краткие статьи Википедии по ссылке из Jolpica (поле url у пилота/команды). */
 internal class WikipediaSource @Inject constructor(
     private val api: WikipediaApi,
     private val cache: NetworkCache,
@@ -29,7 +28,7 @@ internal class WikipediaSource @Inject constructor(
             }
     }
 
-    /** "http://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen" -> "Kimi_Räikkönen" */
+    // http://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen -> Kimi_Räikkönen
     private fun titleFrom(wikiUrl: String): String? =
         wikiUrl.substringAfter("/wiki/", missingDelimiterValue = "")
             .takeIf { it.isNotBlank() }

@@ -9,7 +9,6 @@ import ru.itis.overdrive.core.domain.repository.AuthRepository
 import ru.itis.overdrive.core.domain.repository.FavoritesRepository
 import javax.inject.Inject
 
-/** Избранное текущего пользователя. При смене пользователя список переключается сам. */
 class ObserveFavoritesUseCase @Inject constructor(
     private val authRepository: AuthRepository,
     private val favoritesRepository: FavoritesRepository,

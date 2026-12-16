@@ -5,7 +5,7 @@ import ru.itis.overdrive.buildlogic.libs
 import ru.itis.overdrive.buildlogic.library
 import ru.itis.overdrive.buildlogic.pluginId
 
-/** Подключает Hilt (DI). Применять ПОСЛЕ Android-плагина. */
+// применять после android-плагина, иначе hilt падает
 class HiltConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {

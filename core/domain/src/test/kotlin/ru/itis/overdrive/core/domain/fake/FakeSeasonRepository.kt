@@ -8,7 +8,6 @@ import ru.itis.overdrive.core.domain.model.Race
 import ru.itis.overdrive.core.domain.model.RaceResults
 import ru.itis.overdrive.core.domain.repository.SeasonRepository
 
-/** Подделка репозитория сезона: возвращает то, что в неё положили, и запоминает вызовы. */
 class FakeSeasonRepository : SeasonRepository {
 
     var schedule: AppResult<List<Race>> = AppResult.Success(emptyList())

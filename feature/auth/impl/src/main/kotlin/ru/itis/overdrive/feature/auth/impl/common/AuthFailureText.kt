@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import ru.itis.overdrive.core.domain.model.AuthFailure
 import ru.itis.overdrive.feature.auth.impl.R
 
-/** Текст ошибки для пользователя. */
 @StringRes
 internal fun AuthFailure.messageRes(): Int = when (this) {
     AuthFailure.EMPTY_NAME -> R.string.auth_error_empty_name
@@ -15,7 +14,7 @@ internal fun AuthFailure.messageRes(): Int = when (this) {
     AuthFailure.WRONG_CREDENTIALS -> R.string.auth_error_wrong_credentials
 }
 
-/** Поле формы, к которому относится ошибка (его подсветим красным). */
+// какое поле подсветить красным
 internal enum class AuthField { NAME, EMAIL, PASSWORD, REPEAT_PASSWORD }
 
 internal fun AuthFailure.field(): AuthField = when (this) {

@@ -21,7 +21,7 @@ class LoginViewModel @Inject constructor(
 
     override fun onIntent(intent: LoginIntent) {
         when (intent) {
-            // При вводе убираем старую ошибку — пользователь её исправляет.
+            // пока пользователь печатает, старую ошибку убираем
             is LoginIntent.EmailChanged -> setState { copy(email = intent.value, error = null) }
             is LoginIntent.PasswordChanged -> setState { copy(password = intent.value, error = null) }
             LoginIntent.Submit -> submit()
