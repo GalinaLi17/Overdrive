@@ -2,5 +2,23 @@
 <resources>
     <string name="details_driver_title">Пилот</string>
     <string name="details_constructor_title">Команда</string>
-    <string name="details_placeholder">Карточка с биографией и статистикой появится на этапе 6.</string>
+
+    <string name="details_born">Родился %1$s</string>
+    <string name="details_stat_titles">Титулы</string>
+    <string name="details_stat_wins">Победы</string>
+    <string name="details_stat_races">Гонки</string>
+    <string name="details_stat_seasons">Сезоны</string>
+    <string name="details_history">История</string>
+    <string name="details_no_bio">Биография пока недоступна</string>
+    <string name="details_read_wikipedia">Читать в Википедии</string>
+
+    <string name="details_add_favorite">Добавить в Зал славы</string>
+    <string name="details_remove_favorite">Убрать из Зала славы</string>
+    <string name="details_added">Добавлено в Зал славы ⭐</string>
+    <string name="details_removed">Убрано из Зала славы</string>
+
+    <string name="details_error_no_internet">Нет подключения к интернету, а сохранённых данных пока нет</string>
+    <string name="details_error_rate_limited">Сервер просит подождать. Попробуйте через минуту</string>
+    <string name="details_error_not_found">Не нашли такого в базе</string>
+    <string name="details_error_unknown">Что-то пошло не так</string>
 </resources>

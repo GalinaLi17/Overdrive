@@ -19,4 +19,6 @@ app/google-services.json
 *.jks
 *.keystore
 secrets/
+
+# дампы памяти java после OutOfMemoryError
 *.hprof
