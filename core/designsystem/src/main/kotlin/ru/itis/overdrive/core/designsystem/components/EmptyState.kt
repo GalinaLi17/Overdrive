@@ -66,7 +66,7 @@ fun EmptyState(
 private fun EmptyStatePreview() {
     OverdriveTheme {
         EmptyState(
-            title = "Зал славы пуст",
+            title = "Избранное пока пусто",
             subtitle = "Добавьте легенд из Истории",
             icon = Icons.Filled.Star,
         )

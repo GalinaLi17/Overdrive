@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="favorites_title">Зал славы</string>
+    <string name="favorites_title">Избранное</string>
     <string name="favorites_placeholder">Здесь будут ваши любимые пилоты и команды (этап 8).</string>
 </resources>

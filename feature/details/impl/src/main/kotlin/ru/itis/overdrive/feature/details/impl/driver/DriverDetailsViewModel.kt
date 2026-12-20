@@ -60,7 +60,7 @@ class DriverDetailsViewModel @AssistedInject constructor(
     private fun toggle() {
         val details = currentState.details ?: return
         viewModelScope.launch {
-            // имя и фото сохраняю в избранное, чтобы зал славы работал без интернета
+            // имя и фото сохраняю в избранное, чтобы список избранного работал без интернета
             val item = FavoriteItem(
                 type = FavoriteType.DRIVER,
                 id = details.driver.id,

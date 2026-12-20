@@ -4,4 +4,5 @@ plugins {
 
 dependencies {
     implementation(projects.feature.history.api)
+    implementation(projects.feature.details.api)
 }

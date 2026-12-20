@@ -21,6 +21,6 @@ enum class TopLevelDestination(
 ) {
     SEASON(SeasonKey, Icons.Filled.DateRange, R.string.nav_season),
     HISTORY(HistoryKey, Icons.AutoMirrored.Filled.List, R.string.nav_history),
-    HALL_OF_FAME(FavoritesKey, Icons.Filled.Star, R.string.nav_hall_of_fame),
+    FAVORITES(FavoritesKey, Icons.Filled.Star, R.string.nav_favorites),
     PROFILE(ProfileKey, Icons.Filled.Person, R.string.nav_profile),
 }

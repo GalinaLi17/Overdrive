@@ -1,5 +1,7 @@
 package ru.itis.overdrive.core.data.source
 
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import ru.itis.overdrive.core.common.result.AppResult
 import ru.itis.overdrive.core.common.result.flatMap
 import ru.itis.overdrive.core.common.result.map
@@ -25,7 +27,16 @@ internal class ChampionsSource @Inject constructor(
     private val cache: NetworkCache,
 ) {
 
-    suspend fun driverChampions(): AppResult<List<DriverChampion>> = seasons().flatMap { years ->
+    // фоновая предзагрузка и экран истории могут попросить чемпионов одновременно —
+    // мьютекс заставляет второго подождать и взять уже готовое из кэша, а не качать всё заново
+    private val mutex = Mutex()
+
+    suspend fun driverChampions(): AppResult<List<DriverChampion>> = mutex.withLock { loadDriverChampions() }
+
+    suspend fun constructorChampions(): AppResult<List<ConstructorChampion>> =
+        mutex.withLock { loadConstructorChampions() }
+
+    private suspend fun loadDriverChampions(): AppResult<List<DriverChampion>> = seasons().flatMap { years ->
         val latest = years.maxOrNull() ?: 0
         loadEach(years) { year ->
             cache.load("champion_driver_$year", ttlFor(year, latest), JolpicaResponse.serializer()) {
@@ -38,7 +49,7 @@ internal class ChampionsSource @Inject constructor(
         }
     }
 
-    suspend fun constructorChampions(): AppResult<List<ConstructorChampion>> = seasons().flatMap { years ->
+    private suspend fun loadConstructorChampions(): AppResult<List<ConstructorChampion>> = seasons().flatMap { years ->
         val latest = years.maxOrNull() ?: 0
         loadEach(years.filter { it >= FIRST_CONSTRUCTORS_CUP }) { year ->
             cache.load("champion_constructor_$year", ttlFor(year, latest), JolpicaResponse.serializer()) {

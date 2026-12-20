@@ -12,10 +12,10 @@
     <string name="details_no_bio">Биография пока недоступна</string>
     <string name="details_read_wikipedia">Читать в Википедии</string>
 
-    <string name="details_add_favorite">Добавить в Зал славы</string>
-    <string name="details_remove_favorite">Убрать из Зала славы</string>
-    <string name="details_added">Добавлено в Зал славы ⭐</string>
-    <string name="details_removed">Убрано из Зала славы</string>
+    <string name="details_add_favorite">Добавить в избранное</string>
+    <string name="details_remove_favorite">Убрать из избранного</string>
+    <string name="details_added">Добавлено в избранное ⭐</string>
+    <string name="details_removed">Убрано из избранного</string>
 
     <string name="details_error_no_internet">Нет подключения к интернету, а сохранённых данных пока нет</string>
     <string name="details_error_rate_limited">Сервер просит подождать. Попробуйте через минуту</string>
