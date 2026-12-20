@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="auth_app_title">Overdrive</string>
-    <string name="auth_login_subtitle">Войдите, чтобы следить за сезоном и собирать свой Зал славы</string>
+    <string name="auth_login_subtitle">Войдите, чтобы следить за сезоном и собирать любимых пилотов и команды в избранное</string>
     <string name="auth_register_title">Регистрация</string>
     <string name="auth_register_subtitle">Аккаунт хранится только на этом устройстве</string>
 

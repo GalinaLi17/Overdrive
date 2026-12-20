@@ -5,7 +5,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import ru.itis.overdrive.core.analytics.AnalyticsTracker
 import javax.inject.Inject
 
-// заглушка, зал славы будет на этапе 8
+// заглушка, избранное будет на этапе 8
 @HiltViewModel
 class FavoritesViewModel @Inject constructor(
     analytics: AnalyticsTracker,
