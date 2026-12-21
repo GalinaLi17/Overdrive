@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="favorites_title">Избранное</string>
-    <string name="favorites_placeholder">Здесь будут ваши любимые пилоты и команды (этап 8).</string>
+
+    <string name="favorites_filter_all">Все</string>
+    <string name="favorites_filter_drivers">Пилоты</string>
+    <string name="favorites_filter_teams">Команды</string>
+    <string name="favorites_filter_empty">В этой категории пока пусто</string>
+
+    <string name="favorites_type_driver">Пилот</string>
+    <string name="favorites_type_team">Команда</string>
+    <string name="favorites_remove">Убрать из избранного</string>
+    <string name="favorites_removed">%1$s убран(а) из избранного</string>
+    <string name="favorites_undo">Вернуть</string>
+
+    <string name="favorites_empty_title">Избранное пока пусто</string>
+    <string name="favorites_empty_subtitle">Добавьте легенд из Истории или пилотов и команды из Сезона — нажмите ☆ в карточке</string>
+    <string name="favorites_open_history">Открыть историю</string>
 </resources>
