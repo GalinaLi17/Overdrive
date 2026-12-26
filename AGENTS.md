@@ -15,7 +15,7 @@ Overdrive — Android-приложение о Формуле-1 (семестро
 - Firebase: Analytics, Crashlytics, Performance, App Distribution
 - detekt (maxIssues: 0), JUnit 4, kotlinx-coroutines-test, Turbine
 
-## Источники данных
+## Источники данныхы
 - Jolpica (Ergast) — https://api.jolpi.ca/ergast/f1/ — календарь, результаты, таблицы, история.
   Лимиты: ~4 запроса/сек и ~200–500 в час → всё кэшируем в Room, на 429 — повтор с паузой
   (RateLimitInterceptor в core:network).

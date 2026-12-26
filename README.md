@@ -11,6 +11,17 @@ Android-приложение о Формуле-1. Состоит из двух �
 
 Данные: Jolpica F1 API, Wikipedia REST API, OpenF1.
 
+## Установка готового APK
+
+- [Сборка этапа 11 в Firebase App Distribution](https://appdistribution.firebase.google.com/testerapps/1:353637951410:android:0a2de449100bf04b4ae6ab/releases/50uqibegj9078?utm_source=firebase-console)
+- [Firebase App Tester — актуальные доступные сборки](https://appdistribution.firebase.google.com/)
+
+Для установки необходимо принять приглашение в группу тестировщиков и войти
+в Firebase App Tester с соответствующим Google-аккаунтом.
+Открыть Overdrive, выбрать последний доступный релиз, скачать и установить APK.
+После запуска можно зарегистрировать локальную учётную запись в приложении.
+Android Studio для установки готовой сборки не требуется.
+
 ## Архитектура
 
 - `app` — точка входа, тема, навигация между разделами.
@@ -55,10 +66,8 @@ GitHub Actions на каждый PR запускает detekt, юнит-тест
 и публикует сборку в Firebase App Distribution. Отчёты доступны в артефакте `reports`
 соответствующего запуска.
 
-<!-- Перед сдачей заменить следующие два пункта действительными ссылками из CI и Firebase. -->
-
-- Unit-тесты: ссылка на успешный запуск финального PR будет добавлена после прохождения CI.
-- Firebase App Distribution: ссылка на последнюю успешную сборку будет добавлена после публикации.
+- [Успешный запуск CI/CD этапа 11 — detekt, unit-тесты, Kover, сборка и публикация](https://github.com/GalinaLi17/Overdrive/actions/runs/52007612298).
+- [Все запуски CI/CD](https://github.com/GalinaLi17/Overdrive/actions).
 
 ## Мониторинг
 
@@ -72,11 +81,18 @@ GitHub Actions на каждый PR запускает detekt, юнит-тест
 
 ### Analytics
 
-Скриншот события `screen_view` будет добавлен после проверки в Firebase Console.
+Firebase Analytics, DebugView: зарегистрированы события открытия экранов
+`screen_view` (26 событий за 30 минут).
+
+![Firebase Analytics — screen_view в DebugView](docs/screenshots/firebase-analytics.webp)
 
 ### Crashlytics
 
-Скриншот тестового сбоя будет добавлен после отправки отчёта в Firebase Console.
+Firebase Crashlytics: зафиксирован намеренно вызванный тестовый сбой
+`TestCrashException` из `ProfileViewModel`. Сбой использован для проверки интеграции
+и не является ошибкой штатной работы приложения.
+
+![Firebase Crashlytics — тестовый сбой](docs/screenshots/firebase-crashlytics.webp)
 
 ### Performance
 
