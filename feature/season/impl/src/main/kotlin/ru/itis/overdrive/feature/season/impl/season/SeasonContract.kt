@@ -34,6 +34,7 @@ data class SeasonState(
 sealed interface SeasonIntent : UiIntent {
     data object Refresh : SeasonIntent
     data object Retry : SeasonIntent
+    data object BackToCalendar : SeasonIntent
     data class SelectTab(val tab: SeasonTab) : SeasonIntent
     data class RaceClicked(val item: RaceItem) : SeasonIntent
     data class DriverClicked(val driverId: String) : SeasonIntent

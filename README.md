@@ -11,6 +11,29 @@ Android-приложение о Формуле-1. Состоит из двух �
 
 Данные: Jolpica F1 API, Wikipedia REST API, OpenF1.
 
+## Архитектура
+
+- `app` — точка входа, тема, навигация между разделами.
+- `core` — общая инфраструктура, данные, бизнес-логика и дизайн-система.
+- `feature` — 6 функциональных модулей: auth, season, history, details, favorites, profile.
+  Каждый разделён на `api` (навигационные ключи) и `impl` (реализация).
+
+Стек: Kotlin, Jetpack Compose, MVI, Navigation 3, Hilt, Room, DataStore,
+Retrofit, OkHttp, Kotlin Serialization, Coil 3, Firebase.
+
+## Сборка и запуск
+
+Открыть проект в Android Studio, выполнить Gradle Sync и запустить конфигурацию `app`
+на устройстве Android 8.0 (API 26) или новее. Для локальной сборки нужен
+`app/google-services.json` из настроек Firebase-проекта. В CI этот файл создаётся из секрета
+GitHub Actions; добавлять его в репозиторий не нужно.
+
+Сборка APK:
+
+```bash
+./gradlew :app:assembleDebug
+```
+
 ## Проверка проекта
 
 Юнит-тесты всех модулей и статический анализ:
@@ -32,6 +55,11 @@ GitHub Actions на каждый PR запускает detekt, юнит-тест
 и публикует сборку в Firebase App Distribution. Отчёты доступны в артефакте `reports`
 соответствующего запуска.
 
+<!-- Перед сдачей заменить следующие два пункта действительными ссылками из CI и Firebase. -->
+
+- Unit-тесты: ссылка на успешный запуск финального PR будет добавлена после прохождения CI.
+- Firebase App Distribution: ссылка на последнюю успешную сборку будет добавлена после публикации.
+
 ## Мониторинг
 
 - **Analytics** — событие `screen_view` при создании ViewModel экрана.
@@ -39,3 +67,19 @@ GitHub Actions на каждый PR запускает detekt, юнит-тест
 - **Performance** — сетевые метрики и длительность загрузки основных экранов
   (`season_load`, `season_refresh`, `history_load`, `season_history_load`,
   `race_results_load`, `driver_details_load`, `constructor_details_load`).
+
+## Скриншоты Firebase Console
+
+### Analytics
+
+Скриншот события `screen_view` будет добавлен после проверки в Firebase Console.
+
+### Crashlytics
+
+Скриншот тестового сбоя будет добавлен после отправки отчёта в Firebase Console.
+
+### Performance
+
+Результаты проверки этапа 10: в консоли отображаются все семь пользовательских трейсов загрузки.
+
+![Firebase Performance — пользовательские трейсы](docs/screenshots/firebase-performance.webp)

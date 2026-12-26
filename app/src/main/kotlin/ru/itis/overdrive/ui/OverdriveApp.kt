@@ -1,5 +1,6 @@
 package ru.itis.overdrive.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
@@ -33,6 +34,16 @@ fun OverdriveApp(
 ) {
     // на экранах входа вкладки нет -> панель навигации не показываю
     val currentTab = TopLevelDestination.entries.firstOrNull { it.key == navigator.backStack.firstOrNull() }
+
+    // На корневых вкладках, кроме «Сезона», Navigation 3 не имеет экрана для возврата.
+    // Перехватываю Back только здесь, вложенными экранами по-прежнему управляет NavDisplay.
+    BackHandler(
+        enabled = currentTab != null &&
+            currentTab != TopLevelDestination.SEASON &&
+            navigator.backStack.size == 1,
+    ) {
+        navigator.goBack(fallback = SeasonKey)
+    }
 
     if (currentTab == null) {
         OverdriveNavDisplay(navigator, entryProviderInstallers)

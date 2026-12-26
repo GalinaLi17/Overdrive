@@ -119,4 +119,23 @@ class SeasonViewModelTest {
             assertEquals(SeasonEffect.OpenRaceResults(race.season, race.round), awaitItem())
         }
     }
+
+    @Test
+    fun `back from drivers or constructors restores calendar without loading again`() = runTest(dispatcher) {
+        val viewModel = createViewModel()
+        runCurrent()
+        val races = viewModel.state.value.races
+
+        listOf(SeasonTab.DRIVERS, SeasonTab.CONSTRUCTORS).forEach { tab ->
+            viewModel.onIntent(SeasonIntent.SelectTab(tab))
+            assertEquals(tab, viewModel.state.value.selectedTab)
+
+            viewModel.onIntent(SeasonIntent.BackToCalendar)
+            assertEquals(SeasonTab.CALENDAR, viewModel.state.value.selectedTab)
+            assertEquals(races, viewModel.state.value.races)
+        }
+
+        runCurrent()
+        assertEquals(listOf("season_load"), performance.completed)
+    }
 }

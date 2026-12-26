@@ -33,6 +33,39 @@ class NavigatorTest {
     }
 
     @Test
+    fun `back from another root returns to fallback`() {
+        val navigator = Navigator()
+        navigator.resetTo(Second)
+
+        navigator.goBack(fallback = First)
+
+        assertEquals(listOf(First), navigator.backStack.toList())
+    }
+
+    @Test
+    fun `back closes nested screen before returning to fallback`() {
+        val navigator = Navigator()
+        navigator.resetTo(Second)
+        navigator.navigate(Third)
+
+        navigator.goBack(fallback = First)
+
+        assertEquals(listOf(Second), navigator.backStack.toList())
+        navigator.goBack(fallback = First)
+        assertEquals(listOf(First), navigator.backStack.toList())
+    }
+
+    @Test
+    fun `back on fallback does not duplicate root`() {
+        val navigator = Navigator()
+        navigator.resetTo(First)
+
+        navigator.goBack(fallback = First)
+
+        assertEquals(listOf(First), navigator.backStack.toList())
+    }
+
+    @Test
     fun `resetTo replaces whole stack`() {
         val navigator = Navigator()
         navigator.resetTo(First)

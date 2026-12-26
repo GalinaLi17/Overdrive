@@ -33,6 +33,7 @@ internal object SeasonNavigationModule {
             ),
         ) {
             SeasonScreen(
+                isRootActive = navigator.currentKey == SeasonKey,
                 onOpenRaceResults = { season, round ->
                     navigator.navigateFromRoot(SeasonKey, RaceResultsKey(season, round))
                 },
