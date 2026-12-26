@@ -15,7 +15,16 @@ class Navigator @Inject constructor() {
         get() = backStack.lastOrNull()
 
     fun navigate(key: NavKey) {
-        backStack.add(key)
+        if (currentKey != key) backStack.add(key)
+    }
+
+    // на широком экране список остаётся слева. Новый выбор заменяет старую карточку.
+    fun navigateFromRoot(root: NavKey, key: NavKey) {
+        if (backStack.firstOrNull() != root || currentKey == key) return
+        while (backStack.size > 1) {
+            backStack.removeAt(backStack.lastIndex)
+        }
+        navigate(key)
     }
 
     // самый первый экран не удаляю
