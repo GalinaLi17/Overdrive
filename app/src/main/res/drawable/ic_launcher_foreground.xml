@@ -1,17 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Иконка: буква «O» и линии скорости. Временная, можно заменить позже. -->
+<!-- Overdrive: красная O и белый болид спереди (выбранная концепция 11). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Знак находится в центральной безопасной области адаптивной иконки. -->
     <path
-        android:pathData="M40,54a18,18 0,1 0,36 0a18,18 0,1 0,-36 0"
-        android:strokeWidth="7"
-        android:strokeColor="#FFFFFF" />
+        android:fillColor="#FF1726"
+        android:pathData="M42,31H70C82,31 86,39 82,50L80,55H73L75,48C77,42 74,38 67,38H43C36,38 33,42 30,49L28,55H21L25,45C29,35 34,31 42,31Z" />
     <path
-        android:pathData="M27,46H34M24,54H33M27,62H34"
-        android:strokeWidth="4"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round" />
+        android:fillColor="#FF1726"
+        android:pathData="M24,63H31L30,65C29,69 32,70 38,70H59C66,70 70,67 72,63H80L78,67C74,74 69,77 59,77H37C24,77 20,70 24,63Z" />
+
+    <!-- Заднее антикрыло и опора, кокпит и носовая часть. -->
+    <path
+        android:fillColor="#FAFAFA"
+        android:pathData="M49,43H59V45H55V48H53V45H49Z" />
+    <path
+        android:fillColor="#FAFAFA"
+        android:pathData="M49,49C50,47 52,46 54,46C56,46 58,47 59,49L58,50C57,49 56,48 54,48C52,48 51,49 50,50Z" />
+    <path
+        android:fillColor="#FAFAFA"
+        android:pathData="M54,49C57,49 58,51 59,54L61,61L58,65H50L47,61L49,54C50,51 51,49 54,49Z" />
+
+    <!-- Подвеска и открытые колёса. -->
+    <path
+        android:fillColor="#FAFAFA"
+        android:pathData="M33,54L48,50L47,53L34,57ZM75,54L60,50L61,53L74,57Z" />
+    <path
+        android:fillColor="#FAFAFA"
+        android:pathData="M29,54H33Q34,54 34,56L33,62Q33,64 31,64H26Q25,64 25,62L27,56Q28,54 29,54ZM79,54H75Q74,54 74,56L75,62Q75,64 77,64H82Q83,64 83,62L81,56Q80,54 79,54Z" />
+
+    <!-- Переднее антикрыло: крупные формы, читаемые и на маленькой иконке. -->
+    <path
+        android:fillColor="#FAFAFA"
+        android:pathData="M35,58L45,55L47,58L37,60L34,60ZM73,58L63,55L61,58L71,60L74,60ZM34,61L46,59L48,62H35ZM74,61L62,59L60,62H73Z" />
 </vector>

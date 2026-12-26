@@ -27,10 +27,11 @@ class Navigator @Inject constructor() {
         navigate(key)
     }
 
-    // самый первый экран не удаляю
-    fun goBack() {
-        if (backStack.size > 1) {
-            backStack.removeAt(backStack.lastIndex)
+    // Первый экран не удаляю. Для корневой вкладки можно явно задать экран возврата.
+    fun goBack(fallback: NavKey? = null) {
+        when {
+            backStack.size > 1 -> backStack.removeAt(backStack.lastIndex)
+            fallback != null && currentKey != null && currentKey != fallback -> resetTo(fallback)
         }
     }
 

@@ -1,12 +1,15 @@
 package ru.itis.overdrive.feature.season.impl.season
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
@@ -35,6 +38,7 @@ import ru.itis.overdrive.feature.season.impl.season.components.RaceRow
 
 @Composable
 internal fun SeasonScreen(
+    isRootActive: Boolean,
     onOpenRaceResults: (season: Int, round: Int) -> Unit,
     onOpenDriver: (String) -> Unit,
     onOpenConstructor: (String) -> Unit,
@@ -48,7 +52,11 @@ internal fun SeasonScreen(
             is SeasonEffect.OpenConstructor -> onOpenConstructor(effect.constructorId)
         }
     }
-    SeasonContent(state = state, onIntent = viewModel::onIntent)
+    SeasonContent(
+        state = state,
+        onIntent = viewModel::onIntent,
+        isRootActive = isRootActive,
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -56,8 +64,17 @@ internal fun SeasonScreen(
 internal fun SeasonContent(
     state: SeasonState,
     onIntent: (SeasonIntent) -> Unit,
+    isRootActive: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val listState = rememberLazyListState()
+    // На фолде список может быть по-прежнему виден рядом с карточкой.
+    // Пока карточка открыта, Back должен закрыть её, а не переключать вкладку списка.
+    BackHandler(enabled = isRootActive && state.selectedTab != SeasonTab.CALENDAR) {
+        onIntent(SeasonIntent.BackToCalendar)
+        listState.requestScrollToItem(0)
+    }
+
     val title = state.season?.let { stringResource(R.string.season_title_year, it) }
         ?: stringResource(R.string.season_title)
 
@@ -78,7 +95,7 @@ internal fun SeasonContent(
                 onRefresh = { onIntent(SeasonIntent.Refresh) },
                 modifier = contentModifier,
             ) {
-                SeasonList(state = state, onIntent = onIntent)
+                SeasonList(state = state, onIntent = onIntent, listState = listState)
             }
         }
     }
@@ -86,8 +103,12 @@ internal fun SeasonContent(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SeasonList(state: SeasonState, onIntent: (SeasonIntent) -> Unit) {
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
+private fun SeasonList(
+    state: SeasonState,
+    onIntent: (SeasonIntent) -> Unit,
+    listState: LazyListState,
+) {
+    LazyColumn(modifier = Modifier.fillMaxSize(), state = listState) {
         item(key = "leaders") {
             LeadersBlock(
                 season = state.season,

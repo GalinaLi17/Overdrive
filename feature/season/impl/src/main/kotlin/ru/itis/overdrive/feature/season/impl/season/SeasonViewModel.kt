@@ -32,6 +32,7 @@ class SeasonViewModel @Inject constructor(
                 setState { copy(isLoading = true, error = null) }
                 load(forceRefresh = true)
             }
+            SeasonIntent.BackToCalendar -> setState { copy(selectedTab = SeasonTab.CALENDAR) }
             is SeasonIntent.SelectTab -> setState { copy(selectedTab = intent.tab) }
             is SeasonIntent.RaceClicked -> openRace(intent.item)
             is SeasonIntent.DriverClicked -> sendEffect(SeasonEffect.OpenDriver(intent.driverId))
