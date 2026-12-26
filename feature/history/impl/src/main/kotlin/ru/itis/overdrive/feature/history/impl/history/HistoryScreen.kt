@@ -94,6 +94,9 @@ private fun LazyListScope.legendAndArchiveItems(state: HistoryState, onIntent: (
         state.archiveError != null -> item(key = "archive_error") {
             InlineError(text = errorText(state.archiveError), onRetry = { onIntent(HistoryIntent.RetryArchive) })
         }
+        else -> item(key = "archive_empty") {
+            SectionTitle(stringResource(R.string.history_archive_empty))
+        }
     }
 }
 

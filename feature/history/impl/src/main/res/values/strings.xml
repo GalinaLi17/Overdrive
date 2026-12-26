@@ -27,4 +27,7 @@
     <string name="history_error_not_found">Данные не найдены</string>
     <string name="history_error_unknown">Что-то пошло не так</string>
     <string name="history_select_detail">Выберите сезон, пилота или команду</string>
+    <string name="history_open_season">Открыть итоги сезона</string>
+    <string name="history_open_details">Открыть карточку</string>
+    <string name="history_archive_empty">Архив сезонов пока пуст</string>
 </resources>

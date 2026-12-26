@@ -7,15 +7,16 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -31,10 +32,16 @@ import java.util.Locale
 internal fun RaceRow(item: RaceItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val race = item.race
     val dateFormatter = remember { DateTimeFormatter.ofPattern("d MMM", Locale.forLanguageTag("ru")) }
+    val openResultsLabel = stringResource(R.string.season_open_results)
+    val clickModifier = if (item.status == RaceStatus.PAST) {
+        Modifier.clickable(role = Role.Button, onClickLabel = openResultsLabel, onClick = onClick)
+    } else {
+        Modifier
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(enabled = item.status == RaceStatus.PAST, onClick = onClick)
+            .then(clickModifier)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -54,7 +61,7 @@ internal fun RaceRow(item: RaceItem, onClick: () -> Unit, modifier: Modifier = M
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "${race.circuitName} · ${race.country}",
+                text = stringResource(R.string.season_race_meta, race.circuitName, race.country),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -86,17 +93,20 @@ private fun StatusChip(status: RaceStatus) {
         RaceStatus.NEXT -> R.string.season_status_next to true
         RaceStatus.UPCOMING -> R.string.season_status_upcoming to false
     }
-    AssistChip(
-        onClick = {},
-        enabled = false,
-        label = { Text(stringResource(textRes), style = MaterialTheme.typography.labelSmall) },
-        colors = if (highlighted) {
-            AssistChipDefaults.assistChipColors(
-                disabledContainerColor = MaterialTheme.colorScheme.primary,
-                disabledLabelColor = MaterialTheme.colorScheme.onPrimary,
-            )
+    // статус — подпись, а не отдельная кнопка
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
+        contentColor = if (highlighted) {
+            MaterialTheme.colorScheme.onPrimary
         } else {
-            AssistChipDefaults.assistChipColors()
+            MaterialTheme.colorScheme.onSurfaceVariant
         },
-    )
+    ) {
+        Text(
+            text = stringResource(textRes),
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+        )
+    }
 }

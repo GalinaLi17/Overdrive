@@ -21,9 +21,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import ru.itis.overdrive.core.designsystem.R
 import ru.itis.overdrive.core.designsystem.theme.OverdriveTheme
 
 @Composable
@@ -61,8 +67,14 @@ fun ShimmerList(
     rows: Int = 8,
     rowHeight: Dp = 56.dp,
 ) {
+    val loadingDescription = stringResource(R.string.designsystem_loading)
     Column(
-        modifier = modifier.padding(16.dp),
+        modifier = modifier
+            .padding(16.dp)
+            .semantics {
+                contentDescription = loadingDescription
+                progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+            },
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         repeat(rows) {

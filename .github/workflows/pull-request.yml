@@ -47,6 +47,9 @@ jobs:
       - name: 2. Unit tests
         run: ./gradlew unitTest
 
+      - name: 2a. Use case coverage (Kover)
+        run: ./gradlew :core:domain:koverHtmlReport :core:domain:koverXmlReport
+
       - name: Publish unit test results
         if: always()
         uses: mikepenz/action-junit-report@v5
@@ -56,7 +59,7 @@ jobs:
           include_passed: true
           detailed_summary: true
 
-      - name: Upload test and detekt reports
+      - name: Upload test, detekt and Kover reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -64,6 +67,7 @@ jobs:
           path: |
             **/build/reports/tests/
             build/reports/detekt/
+            core/domain/build/reports/kover/
 
       - name: 3. Build debug APK
         run: ./gradlew :app:assembleDebug

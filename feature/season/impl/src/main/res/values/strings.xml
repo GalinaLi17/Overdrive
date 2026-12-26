@@ -37,4 +37,8 @@
     <string name="season_error_unknown">Что-то пошло не так</string>
     <string name="season_select_detail">Выберите гонку, пилота или команду</string>
     <string name="season_tabletop_summary">Итоги Гран-при</string>
+    <string name="season_open_results">Открыть результаты гонки</string>
+    <string name="season_open_driver">Открыть карточку пилота</string>
+    <string name="season_results_empty">Результаты гонки пока недоступны</string>
+    <string name="season_race_meta">%1$s · %2$s</string>
 </resources>

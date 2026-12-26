@@ -17,6 +17,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import ru.itis.overdrive.core.analytics.AnalyticsTracker
+import ru.itis.overdrive.core.analytics.PerformanceTracker
 import ru.itis.overdrive.core.common.result.AppError
 import ru.itis.overdrive.core.common.result.AppResult
 import ru.itis.overdrive.core.domain.model.CareerStats
@@ -47,6 +48,8 @@ class DriverDetailsViewModelTest {
     private val auth = LoggedInAuth()
     private val favorites = InMemoryFavorites()
 
+    private val performance = RecordingPerformance()
+
     @Before
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
 
@@ -59,6 +62,7 @@ class DriverDetailsViewModelTest {
         toggleFavorite = ToggleFavoriteUseCase(auth, favorites),
         isFavorite = IsFavoriteUseCase(auth, favorites),
         analytics = NoOpAnalytics,
+        performance = performance,
     )
 
     @Test
@@ -69,6 +73,7 @@ class DriverDetailsViewModelTest {
 
         assertEquals(senna, viewModel.state.value.details)
         assertFalse(viewModel.state.value.isLoading)
+        assertEquals(listOf("driver_details_load"), performance.completed)
     }
 
     @Test
@@ -82,6 +87,7 @@ class DriverDetailsViewModelTest {
 
         assertEquals(null, viewModel.state.value.error)
         assertEquals(senna, viewModel.state.value.details)
+        assertEquals(List(2) { "driver_details_load" }, performance.completed)
     }
 
     @Test
@@ -126,6 +132,15 @@ class DriverDetailsViewModelTest {
         }
         override suspend fun remove(userId: Long, type: FavoriteType, id: String) {
             items.value = items.value.filterNot { it.type == type && it.id == id }
+        }
+    }
+
+    private class RecordingPerformance : PerformanceTracker {
+        val completed = mutableListOf<String>()
+
+        override suspend fun trace(name: String, block: suspend () -> Unit) {
+            block()
+            completed += name
         }
     }
 

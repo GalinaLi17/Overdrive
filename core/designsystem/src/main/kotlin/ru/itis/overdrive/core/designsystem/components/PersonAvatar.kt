@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -37,7 +38,8 @@ fun PersonAvatar(
         modifier = modifier
             .size(size)
             .clip(if (isTeam) RoundedCornerShape(16.dp) else CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceVariant),
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .clearAndSetSemantics { },
         contentAlignment = Alignment.Center,
     ) {
         if (!imageLoaded) {
@@ -54,7 +56,7 @@ fun PersonAvatar(
         if (!imageUrl.isNullOrBlank()) {
             AsyncImage(
                 model = imageUrl,
-                contentDescription = name,
+                contentDescription = null,
                 contentScale = if (isTeam) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier.matchParentSize().padding(if (isTeam) 8.dp else 0.dp),
                 onLoading = { imageLoaded = false },

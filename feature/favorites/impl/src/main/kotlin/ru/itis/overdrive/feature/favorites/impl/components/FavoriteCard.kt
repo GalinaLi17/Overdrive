@@ -65,7 +65,7 @@ internal fun FavoriteCard(
             IconButton(onClick = onRemove, modifier = Modifier.align(Alignment.TopEnd)) {
                 Icon(
                     imageVector = Icons.Filled.Delete,
-                    contentDescription = stringResource(R.string.favorites_remove),
+                    contentDescription = stringResource(R.string.favorites_remove, item.name),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

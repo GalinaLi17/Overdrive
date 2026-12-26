@@ -7,6 +7,7 @@ import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import ru.itis.overdrive.core.analytics.AnalyticsTracker
+import ru.itis.overdrive.core.analytics.PerformanceTracker
 import ru.itis.overdrive.core.common.result.AppResult
 import ru.itis.overdrive.core.domain.usecase.season.GetRaceResultsUseCase
 import ru.itis.overdrive.core.mvi.MviViewModel
@@ -18,6 +19,7 @@ class RaceResultsViewModel @AssistedInject constructor(
     @Assisted private val key: RaceResultsKey,
     private val getRaceResults: GetRaceResultsUseCase,
     analytics: AnalyticsTracker,
+    private val performance: PerformanceTracker,
 ) : MviViewModel<RaceResultsState, RaceResultsIntent, RaceResultsEffect>(RaceResultsState()) {
 
     init {
@@ -35,9 +37,11 @@ class RaceResultsViewModel @AssistedInject constructor(
     private fun load() {
         setState { copy(isLoading = true, error = null) }
         viewModelScope.launch {
-            when (val result = getRaceResults(key.season, key.round)) {
-                is AppResult.Success -> setState { copy(isLoading = false, results = result.data) }
-                is AppResult.Failure -> setState { copy(isLoading = false, error = result.error) }
+            performance.trace(TRACE_LOAD) {
+                when (val result = getRaceResults(key.season, key.round)) {
+                    is AppResult.Success -> setState { copy(isLoading = false, results = result.data) }
+                    is AppResult.Failure -> setState { copy(isLoading = false, error = result.error) }
+                }
             }
         }
     }
@@ -48,6 +52,7 @@ class RaceResultsViewModel @AssistedInject constructor(
     }
 
     private companion object {
+        const val TRACE_LOAD = "race_results_load"
         const val SCREEN_NAME = "race_results"
     }
 }
