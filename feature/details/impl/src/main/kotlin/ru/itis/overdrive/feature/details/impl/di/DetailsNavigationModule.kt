@@ -1,5 +1,7 @@
 package ru.itis.overdrive.feature.details.impl.di
 
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -16,13 +18,14 @@ import ru.itis.overdrive.feature.details.impl.driver.DriverDetailsScreen
 @InstallIn(ActivityRetainedComponent::class)
 internal object DetailsNavigationModule {
 
+    @OptIn(ExperimentalMaterial3AdaptiveApi::class)
     @IntoSet
     @Provides
     fun provideEntryProviderInstaller(navigator: Navigator): EntryProviderInstaller = {
-        entry<DriverDetailsKey> { key ->
+        entry<DriverDetailsKey>(metadata = ListDetailSceneStrategy.detailPane()) { key ->
             DriverDetailsScreen(key = key, onBack = { navigator.goBack() })
         }
-        entry<ConstructorDetailsKey> { key ->
+        entry<ConstructorDetailsKey>(metadata = ListDetailSceneStrategy.detailPane()) { key ->
             ConstructorDetailsScreen(key = key, onBack = { navigator.goBack() })
         }
     }

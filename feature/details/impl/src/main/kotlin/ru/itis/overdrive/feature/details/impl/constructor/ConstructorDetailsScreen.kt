@@ -121,6 +121,7 @@ private fun ConstructorDetailsBody(details: ConstructorDetails, onReadMore: () -
                 imageUrl = details.imageUrl,
                 title = constructor.name,
                 subtitleLines = listOf(constructor.nationality),
+                isTeam = true,
             )
             StatsCard(stats = details.stats)
             BioCard(bio = details.bio, onReadMore = constructor.wikiUrl?.let { onReadMore })

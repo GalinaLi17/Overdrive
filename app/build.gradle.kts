@@ -24,6 +24,10 @@ android {
 }
 
 dependencies {
+    implementation(libs.compose.material3.adaptive.navigation3)
+    implementation(libs.compose.material3.adaptive.core)
+    implementation(libs.compose.material3.adaptive.layout)
+    implementation(libs.compose.material3.adaptive.pane.navigation)
     implementation(projects.core.common)
     implementation(projects.core.domain)
     implementation(projects.core.data)

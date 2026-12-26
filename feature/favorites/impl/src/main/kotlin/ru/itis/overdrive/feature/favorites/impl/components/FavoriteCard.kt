@@ -38,7 +38,12 @@ internal fun FavoriteCard(
                     .padding(start = 12.dp, end = 12.dp, top = 20.dp, bottom = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                PersonAvatar(imageUrl = item.imageUrl, name = item.name, size = 88.dp)
+                PersonAvatar(
+                    imageUrl = item.imageUrl,
+                    name = item.name,
+                    size = 88.dp,
+                    isTeam = item.type == FavoriteType.CONSTRUCTOR,
+                )
                 Text(
                     text = item.name,
                     style = MaterialTheme.typography.titleMedium,

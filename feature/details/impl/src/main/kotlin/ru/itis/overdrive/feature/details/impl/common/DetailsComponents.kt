@@ -1,6 +1,7 @@
 package ru.itis.overdrive.feature.details.impl.common
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,13 +46,14 @@ internal fun DetailsHeader(
     title: String,
     subtitleLines: List<String>,
     modifier: Modifier = Modifier,
+    isTeam: Boolean = false,
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        PersonAvatar(imageUrl = imageUrl, name = title, size = 120.dp)
+        PersonAvatar(imageUrl = imageUrl, name = title, size = 120.dp, isTeam = isTeam)
         Text(
             text = title,
             style = MaterialTheme.typography.headlineMedium,
@@ -78,17 +80,29 @@ internal fun StatsCard(stats: CareerStats, modifier: Modifier = Modifier) {
         first == last -> "$first"
         else -> "$first–$last"
     }
+    val entries = listOf(
+        stats.titles.toString() to stringResource(R.string.details_stat_titles),
+        stats.wins.toString() to stringResource(R.string.details_stat_wins),
+        stats.races.toString() to stringResource(R.string.details_stat_races),
+        seasons to stringResource(R.string.details_stat_seasons),
+    )
     Card(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 16.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-        ) {
-            StatItem(value = stats.titles.toString(), label = stringResource(R.string.details_stat_titles))
-            StatItem(value = stats.wins.toString(), label = stringResource(R.string.details_stat_wins))
-            StatItem(value = stats.races.toString(), label = stringResource(R.string.details_stat_races))
-            StatItem(value = seasons, label = stringResource(R.string.details_stat_seasons))
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            // на узкой панели подробностей статистику делю на две строки
+            val columns = if (maxWidth < 360.dp) 2 else 4
+            Column(
+                modifier = Modifier.padding(vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                entries.chunked(columns).forEach { row ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                    ) {
+                        row.forEach { (value, label) -> StatItem(value = value, label = label) }
+                    }
+                }
+            }
         }
     }
 }

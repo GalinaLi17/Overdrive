@@ -3,5 +3,7 @@ plugins {
 }
 
 dependencies {
+    implementation(libs.compose.material3.adaptive.navigation3)
+    implementation(libs.compose.material3.adaptive.core)
     implementation(projects.feature.details.api)
 }
