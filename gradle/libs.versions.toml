@@ -43,6 +43,7 @@ firebaseCrashlyticsPlugin = "3.0.7"
 
 # --- Качество кода и тесты ---
 detekt = "1.23.8"
+kover = "0.9.8"
 # под эту версию котлина собран detekt 1.23.8
 detektKotlin = "2.0.21"
 junit = "4.13.2"
@@ -130,6 +131,7 @@ hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsPlugin" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 
 # свои convention-плагины из build-logic
 overdrive-android-application = { id = "overdrive.android.application" }

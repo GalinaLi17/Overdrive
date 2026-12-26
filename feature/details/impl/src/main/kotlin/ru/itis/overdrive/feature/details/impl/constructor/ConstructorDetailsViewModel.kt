@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import ru.itis.overdrive.core.analytics.AnalyticsTracker
+import ru.itis.overdrive.core.analytics.PerformanceTracker
 import ru.itis.overdrive.core.common.result.AppResult
 import ru.itis.overdrive.core.domain.model.FavoriteItem
 import ru.itis.overdrive.core.domain.model.FavoriteType
@@ -27,6 +28,7 @@ class ConstructorDetailsViewModel @AssistedInject constructor(
     private val toggleFavorite: ToggleFavoriteUseCase,
     isFavorite: IsFavoriteUseCase,
     analytics: AnalyticsTracker,
+    private val performance: PerformanceTracker,
 ) : MviViewModel<ConstructorDetailsState, ConstructorDetailsIntent, ConstructorDetailsEffect>(
     ConstructorDetailsState(),
 ) {
@@ -52,9 +54,11 @@ class ConstructorDetailsViewModel @AssistedInject constructor(
     private fun load() {
         setState { copy(isLoading = true, error = null) }
         viewModelScope.launch {
-            when (val result = getConstructorDetails(key.constructorId)) {
-                is AppResult.Success -> setState { copy(isLoading = false, details = result.data) }
-                is AppResult.Failure -> setState { copy(isLoading = false, error = result.error) }
+            performance.trace(TRACE_LOAD) {
+                when (val result = getConstructorDetails(key.constructorId)) {
+                    is AppResult.Success -> setState { copy(isLoading = false, details = result.data) }
+                    is AppResult.Failure -> setState { copy(isLoading = false, error = result.error) }
+                }
             }
         }
     }
@@ -79,6 +83,7 @@ class ConstructorDetailsViewModel @AssistedInject constructor(
     }
 
     private companion object {
+        const val TRACE_LOAD = "constructor_details_load"
         const val SCREEN_NAME = "constructor_details"
     }
 }

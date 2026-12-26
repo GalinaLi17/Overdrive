@@ -37,7 +37,7 @@ core:datastore           DataStore (сессия, тема)
 core:data                репозитории (сеть + кэш), маппинг DTO -> domain
 core:designsystem        тема, цвета, типографика, общие компоненты
 core:navigation          Navigator (back stack) и EntryProviderInstaller для Navigation 3
-core:analytics           AnalyticsTracker (обёртка над Firebase Analytics)
+core:analytics           AnalyticsTracker и PerformanceTracker (обёртки над Firebase)
 core:mvi                 база MVI: MviViewModel, UiState/UiIntent/UiEffect, CollectEffects
 feature:<name>:api       публичные навигационные ключи фичи
 feature:<name>:impl      экраны, ViewModel (MVI), DI фичи
@@ -79,8 +79,9 @@ feature:<name>:impl      экраны, ViewModel (MVI), DI фичи
 ## Команды
 - `./gradlew detekt` — статический анализ
 - `./gradlew unitTest` — все юнит-тесты всех модулей
+- `./gradlew :core:domain:koverHtmlReport :core:domain:koverXmlReport` — покрытие use case'ов тестами
 - `./gradlew :app:assembleDebug` — сборка APK
 
 ## Процесс
 Каждый этап — отдельная ветка `stage-N-...` и pull request в `main`.
-CI (`.github/workflows/pull-request.yml`) на каждый PR: detekt → тесты → сборка → App Distribution.
+CI (`.github/workflows/pull-request.yml`) на каждый PR: detekt → тесты → Kover → сборка → App Distribution.

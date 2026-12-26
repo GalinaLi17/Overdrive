@@ -19,6 +19,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -29,7 +31,8 @@ import ru.itis.overdrive.feature.details.impl.R
 // звезда в верхней панели: залитая — уже в зале славы
 @Composable
 internal fun FavoriteButton(isFavorite: Boolean, onClick: () -> Unit) {
-    IconButton(onClick = onClick) {
+    val favoriteState = stringResource(if (isFavorite) R.string.details_favorite_on else R.string.details_favorite_off)
+    IconButton(onClick = onClick, modifier = Modifier.semantics { stateDescription = favoriteState }) {
         Icon(
             imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.Star,
             contentDescription = stringResource(

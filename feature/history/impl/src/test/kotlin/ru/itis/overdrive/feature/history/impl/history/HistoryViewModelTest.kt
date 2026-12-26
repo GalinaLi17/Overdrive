@@ -10,10 +10,12 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import ru.itis.overdrive.core.analytics.AnalyticsTracker
+import ru.itis.overdrive.core.analytics.PerformanceTracker
 import ru.itis.overdrive.core.common.result.AppError
 import ru.itis.overdrive.core.common.result.AppResult
 import ru.itis.overdrive.core.domain.model.Constructor
@@ -43,6 +45,8 @@ class HistoryViewModelTest {
     private val season = EmptySeason()
     private val clock = Clock.fixed(Instant.parse("2026-12-19T12:00:00Z"), ZoneOffset.UTC)
 
+    private val performance = RecordingPerformance()
+
     @Before
     fun setUp() = Dispatchers.setMain(dispatcher)
 
@@ -55,6 +59,7 @@ class HistoryViewModelTest {
         search = SearchDriversAndTeamsUseCase(history),
         clock = clock,
         analytics = NoOpAnalytics,
+        performance = performance,
     )
 
     @Test
@@ -65,6 +70,7 @@ class HistoryViewModelTest {
         assertEquals(listOf(1991, 1990, 1988), state.archive.map { it.season })
         assertEquals("senna", state.legend?.driver?.id)
         assertEquals(listOf(1988, 1990, 1991), state.legend?.titleYears)
+        assertEquals(listOf("history_load"), performance.completed)
     }
 
     @Test
@@ -89,15 +95,44 @@ class HistoryViewModelTest {
         assertEquals(AppError.NoInternet, viewModel.state.value.archiveError)
     }
 
+    @Test
+    fun `clearing input cancels search and resets the results`() = runTest(dispatcher) {
+        val viewModel = createViewModel()
+        viewModel.onIntent(HistoryIntent.QueryChanged("senna"))
+        viewModel.onIntent(HistoryIntent.ClearQuery)
+
+        advanceTimeBy(SEARCH_WAIT_MS)
+
+        assertEquals("", viewModel.state.value.query)
+        assertFalse(viewModel.state.value.isSearching)
+        assertTrue(viewModel.state.value.searchResults.isEmpty)
+    }
+
+    @Test
+    fun `same query can be retried after an error`() = runTest(dispatcher) {
+        history.driversResult = AppResult.Failure(AppError.NoInternet)
+        val viewModel = createViewModel()
+        viewModel.onIntent(HistoryIntent.QueryChanged("senna"))
+        advanceTimeBy(SEARCH_WAIT_MS)
+        assertEquals(AppError.NoInternet, viewModel.state.value.searchError)
+
+        history.driversResult = AppResult.Success(listOf(senna))
+        viewModel.onIntent(HistoryIntent.QueryChanged("senna"))
+        advanceTimeBy(SEARCH_WAIT_MS)
+
+        assertEquals(null, viewModel.state.value.searchError)
+        assertEquals(listOf("senna"), viewModel.state.value.searchResults.drivers.map { it.id })
+    }
+
     private class FakeHistory(driver: Driver) : HistoryRepository {
         var champions: AppResult<List<DriverChampion>> =
             AppResult.Success(listOf(1988, 1990, 1991).map { DriverChampion(it, driver) })
-        private val drivers = listOf(driver)
+        var driversResult: AppResult<List<Driver>> = AppResult.Success(listOf(driver))
 
         override suspend fun getDriverChampions() = champions
         override suspend fun getConstructorChampions(): AppResult<List<ConstructorChampion>> =
             AppResult.Success(emptyList())
-        override suspend fun getAllDrivers(): AppResult<List<Driver>> = AppResult.Success(drivers)
+        override suspend fun getAllDrivers(): AppResult<List<Driver>> = driversResult
         override suspend fun getAllConstructors(): AppResult<List<Constructor>> = AppResult.Success(emptyList())
         override suspend fun getWikiSummary(wikiUrl: String): AppResult<WikiSummary> =
             AppResult.Failure(AppError.NotFound)
@@ -115,6 +150,15 @@ class HistoryViewModelTest {
         ): AppResult<List<ConstructorStanding>> = AppResult.Success(emptyList())
         override suspend fun getRaceResults(season: Int, round: Int): AppResult<RaceResults> =
             AppResult.Failure(AppError.NotFound)
+    }
+
+    private class RecordingPerformance : PerformanceTracker {
+        val completed = mutableListOf<String>()
+
+        override suspend fun trace(name: String, block: suspend () -> Unit) {
+            block()
+            completed += name
+        }
     }
 
     private object NoOpAnalytics : AnalyticsTracker {

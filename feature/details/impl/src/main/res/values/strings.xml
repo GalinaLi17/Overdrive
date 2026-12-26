@@ -21,4 +21,6 @@
     <string name="details_error_rate_limited">Сервер просит подождать. Попробуйте через минуту</string>
     <string name="details_error_not_found">Не нашли такого в базе</string>
     <string name="details_error_unknown">Что-то пошло не так</string>
+    <string name="details_favorite_on">В избранном</string>
+    <string name="details_favorite_off">Не в избранном</string>
 </resources>

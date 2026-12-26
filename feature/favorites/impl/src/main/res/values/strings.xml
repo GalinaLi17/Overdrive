@@ -9,7 +9,7 @@
 
     <string name="favorites_type_driver">Пилот</string>
     <string name="favorites_type_team">Команда</string>
-    <string name="favorites_remove">Убрать из избранного</string>
+    <string name="favorites_remove">Убрать %1$s из избранного</string>
     <string name="favorites_removed">%1$s убран(а) из избранного</string>
     <string name="favorites_undo">Вернуть</string>
 

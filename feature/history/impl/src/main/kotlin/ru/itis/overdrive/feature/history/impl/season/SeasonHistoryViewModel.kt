@@ -8,6 +8,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import ru.itis.overdrive.core.analytics.AnalyticsTracker
+import ru.itis.overdrive.core.analytics.PerformanceTracker
 import ru.itis.overdrive.core.common.result.AppResult
 import ru.itis.overdrive.core.common.result.getOrNull
 import ru.itis.overdrive.core.domain.usecase.season.GetConstructorStandingsUseCase
@@ -22,6 +23,7 @@ class SeasonHistoryViewModel @AssistedInject constructor(
     private val getDriverStandings: GetDriverStandingsUseCase,
     private val getConstructorStandings: GetConstructorStandingsUseCase,
     analytics: AnalyticsTracker,
+    private val performance: PerformanceTracker,
 ) : MviViewModel<SeasonHistoryState, SeasonHistoryIntent, SeasonHistoryEffect>(SeasonHistoryState()) {
 
     init {
@@ -42,16 +44,18 @@ class SeasonHistoryViewModel @AssistedInject constructor(
     private fun load() {
         setState { copy(isLoading = true, error = null) }
         viewModelScope.launch {
-            val constructorsDeferred = async { getConstructorStandings(season = key.season) }
-            val driversResult = getDriverStandings(season = key.season)
-            val constructorsResult = constructorsDeferred.await()
-            setState {
-                copy(
-                    isLoading = false,
-                    drivers = driversResult.getOrNull().orEmpty(),
-                    constructors = constructorsResult.getOrNull().orEmpty(),
-                    error = (driversResult as? AppResult.Failure)?.error,
-                )
+            performance.trace(TRACE_LOAD) {
+                val constructorsDeferred = async { getConstructorStandings(season = key.season) }
+                val driversResult = getDriverStandings(season = key.season)
+                val constructorsResult = constructorsDeferred.await()
+                setState {
+                    copy(
+                        isLoading = false,
+                        drivers = driversResult.getOrNull().orEmpty(),
+                        constructors = constructorsResult.getOrNull().orEmpty(),
+                        error = (driversResult as? AppResult.Failure)?.error,
+                    )
+                }
             }
         }
     }
@@ -62,6 +66,7 @@ class SeasonHistoryViewModel @AssistedInject constructor(
     }
 
     private companion object {
+        const val TRACE_LOAD = "season_history_load"
         const val SCREEN_NAME = "season_history"
     }
 }

@@ -5,6 +5,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import ru.itis.overdrive.core.analytics.AnalyticsTracker
+import ru.itis.overdrive.core.analytics.PerformanceTracker
 import ru.itis.overdrive.core.common.result.AppResult
 import ru.itis.overdrive.core.common.result.getOrNull
 import ru.itis.overdrive.core.mvi.MviViewModel
@@ -16,6 +17,7 @@ class SeasonViewModel @Inject constructor(
     private val useCases: SeasonUseCases,
     private val clock: Clock,
     analytics: AnalyticsTracker,
+    private val performance: PerformanceTracker,
 ) : MviViewModel<SeasonState, SeasonIntent, SeasonEffect>(SeasonState()) {
 
     init {
@@ -47,39 +49,43 @@ class SeasonViewModel @Inject constructor(
     private fun load(forceRefresh: Boolean) {
         if (forceRefresh && currentState.hasContent) setState { copy(isRefreshing = true) }
         viewModelScope.launch {
-            // календарь и лидеры грузятся параллельно, а таблицы потом берутся уже из кэша,
-            // иначе при обновлении одни и те же standings запрашивались бы дважды
-            val scheduleDeferred = async { useCases.getSchedule(forceRefresh) }
-            val leadersResult = useCases.getLeaders(forceRefresh)
-            val scheduleResult = scheduleDeferred.await()
-            val driversResult = useCases.getDriverStandings(season = null)
-            val constructorsResult = useCases.getConstructorStandings(season = null)
+            performance.trace(if (forceRefresh) TRACE_REFRESH else TRACE_LOAD) {
+                // календарь и лидеры грузятся параллельно, а таблицы потом берутся уже из кэша,
+                // иначе при обновлении одни и те же standings запрашивались бы дважды
+                val scheduleDeferred = async { useCases.getSchedule(forceRefresh) }
+                val leadersResult = useCases.getLeaders(forceRefresh)
+                val scheduleResult = scheduleDeferred.await()
+                val driversResult = useCases.getDriverStandings(season = null)
+                val constructorsResult = useCases.getConstructorStandings(season = null)
 
-            val races = scheduleResult.getOrNull().orEmpty()
-            val nextRace = useCases.getNextRace(races, clock.instant(), clock.zone)
-            val error = listOf(scheduleResult, driversResult)
-                .filterIsInstance<AppResult.Failure>()
-                .firstOrNull()
-                ?.error
+                val races = scheduleResult.getOrNull().orEmpty()
+                val nextRace = useCases.getNextRace(races, clock.instant(), clock.zone)
+                val error = listOf(scheduleResult, driversResult)
+                    .filterIsInstance<AppResult.Failure>()
+                    .firstOrNull()
+                    ?.error
 
-            setState {
-                copy(
-                    isLoading = false,
-                    isRefreshing = false,
-                    season = races.firstOrNull()?.season ?: season,
-                    leaders = leadersResult.getOrNull() ?: leaders,
-                    nextRace = if (races.isEmpty()) this.nextRace else nextRace,
-                    races = buildRaceItems(races, nextRace).ifEmpty { this.races },
-                    drivers = driversResult.getOrNull() ?: drivers,
-                    constructors = constructorsResult.getOrNull() ?: constructors,
-                    // ошибку показываю на весь экран, только если показать вообще нечего
-                    error = if (races.isEmpty() && driversResult.getOrNull().isNullOrEmpty()) error else null,
-                )
+                setState {
+                    copy(
+                        isLoading = false,
+                        isRefreshing = false,
+                        season = races.firstOrNull()?.season ?: season,
+                        leaders = leadersResult.getOrNull() ?: leaders,
+                        nextRace = if (races.isEmpty()) this.nextRace else nextRace,
+                        races = buildRaceItems(races, nextRace).ifEmpty { this.races },
+                        drivers = driversResult.getOrNull() ?: drivers,
+                        constructors = constructorsResult.getOrNull() ?: constructors,
+                        // ошибку показываю на весь экран, только если показать вообще нечего
+                        error = if (races.isEmpty() && driversResult.getOrNull().isNullOrEmpty()) error else null,
+                    )
+                }
             }
         }
     }
 
     private companion object {
+        const val TRACE_LOAD = "season_load"
+        const val TRACE_REFRESH = "season_refresh"
         const val SCREEN_NAME = "season"
     }
 }

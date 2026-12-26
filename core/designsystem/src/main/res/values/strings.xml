@@ -8,4 +8,6 @@
         <item quantity="many">%d побед</item>
         <item quantity="other">%d победы</item>
     </plurals>
+    <string name="designsystem_loading">Загрузка данных</string>
+    <string name="designsystem_open_details">Открыть карточку</string>
 </resources>

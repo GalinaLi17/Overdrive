@@ -34,6 +34,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ru.itis.overdrive.core.designsystem.components.BackNavigationIcon
+import ru.itis.overdrive.core.designsystem.components.EmptyState
 import ru.itis.overdrive.core.designsystem.components.ErrorState
 import ru.itis.overdrive.core.designsystem.components.ScreenScaffold
 import ru.itis.overdrive.core.designsystem.components.ShimmerList
@@ -89,6 +91,10 @@ internal fun RaceResultsContent(
             .padding(innerPadding)
         val results = state.results
         when {
+            results != null && results.results.isEmpty() -> EmptyState(
+                title = stringResource(R.string.season_results_empty),
+                modifier = contentModifier,
+            )
             results != null -> RaceResultsBody(
                 results = results,
                 onOpenDriver = { onIntent(RaceResultsIntent.DriverClicked(it)) },
@@ -158,8 +164,11 @@ private fun RaceResultsBody(
 @Composable
 private fun RaceInfo(results: RaceResults) {
     Text(
-        text = "${results.race.circuitName} · " +
+        text = stringResource(
+            R.string.season_race_meta,
+            results.race.circuitName,
             formatLocalDateTime(results.race.startsAt.atZone(ZoneId.systemDefault())),
+        ),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(16.dp),
@@ -181,8 +190,11 @@ private fun TabletopRaceSummary(results: RaceResults, modifier: Modifier = Modif
         )
         Text(results.race.name, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Text(
-            text = "${results.race.circuitName} · " +
+            text = stringResource(
+                R.string.season_race_meta,
+                results.race.circuitName,
                 formatLocalDateTime(results.race.startsAt.atZone(ZoneId.systemDefault())),
+            ),
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )
@@ -217,7 +229,11 @@ private fun ResultRow(result: RaceResult, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(
+                role = Role.Button,
+                onClickLabel = stringResource(R.string.season_open_driver),
+                onClick = onClick,
+            )
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
